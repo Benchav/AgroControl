@@ -46,7 +46,7 @@ Capturas base en `/home/jb/workspace/agro-before-*.png` (tomadas de la URL de pr
 - [x] **E9 · Comunidad**: chat funcional (envío real + autoscroll), temas y normas. Gate: gates + QA (mensaje propio agregado con hora y autoscroll, toast en temas, fix overflow móvil 390 = 390).
 - [x] **E10 · Perfil**: hero de usuario, formularios funcionales con toasts, switches, seguridad, estadísticas. Gate: gates + QA (guardar perfil actualiza hero/header/sidebar vía sesión reactiva, contraseña validada + toast, switch cambia, 390 sin overflow).
 - [x] **E11 · Cierre**: `NotFound`, README, limpieza de artefactos Lovable. Gate: gates + QA final (30/30 rutas 390/768/1440 sin overflow, foco visible con Tab real, contraste 15.37/5.65/7.07:1, login→dashboard, logout limpia sesión, registro OK).
-- [ ] **E12 · Integración**: merge `--no-ff` a `master`, push, verificar deploy de producción y URL. (Solicitado: la demo debe verse actualizada en el portafolio.)
+- [x] **E12 · Integración**: merge `--no-ff` a `master` (`9759aed`), push y deploy Vercel `agrocontrol-ln3majc6q-benchavs-projects.vercel.app` Ready en 22 s. Producción sirve `assets/index-0kl4-cce.js` + `assets/index-CEKBgDpm.css`, título AgroControl, cadenas nuevas en el bundle y verificación en navegador (Fraunces, “Buenas tardes, María”, KPIs 10 / 5 días / 245 L / 2, 6 barras, sin overflow).
 
 ## Criterios de aceptación
 
@@ -70,4 +70,7 @@ Capturas base en `/home/jb/workspace/agro-before-*.png` (tomadas de la URL de pr
 ## Estado
 
 - [x] Rama y plan creados.
-- [ ] E1–E12 (actualizar al cerrar cada etapa).
+- [x] E1–E12 completadas.
+- Integración: merge `9759aed` en `master`; deploy de producción Ready y verificado el 2026-12-17 (https://agrocontrol-tan.vercel.app).
+- Evidencia QA local: capturas `agro-e*-*.png` y `agro-final-*.png` en `/home/jb/workspace/`; producción: `agro-prod-login-1440.png`, `agro-prod-dashboard-1440.png`.
+- Nota post-integración: los únicos commits posteriores son de documentación (este plan); no cambian el bundle funcional.
