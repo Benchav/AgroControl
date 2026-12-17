@@ -77,8 +77,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
             <div className="ml-auto flex items-center gap-2">
               <Link
-                to="/cultivos"
-                className="hidden h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-semibold text-primary-foreground shadow-glow transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:inline-flex"
+                to="/cultivos?nuevo=1"
+                className={`${pathname === "/cultivos" ? "hidden" : "hidden lg:inline-flex"} h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-semibold text-primary-foreground shadow-glow transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
               >
                 Nuevo lote
               </Link>
