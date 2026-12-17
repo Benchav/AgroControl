@@ -82,5 +82,5 @@ volver a `7e34f31` y push. La rama `BottomNav` solo renderiza en `AppLayout`, po
 ## Estado
 
 - [x] E1–E6 completadas y verificadas el 2026-12-17.
-- Evidencia: capturas `agro-v2-*.png` en `/home/jb/workspace/` (login, dashboard, perfil, hoja «Más»).
-- Pendiente: merge y verificación de producción (se registra al cerrar).
+- Evidencia: capturas `agro-v2-*.png` en `/home/jb/workspace/` (login, dashboard, perfil, hoja «Más»); producción: `agro-v2-prod-dashboard-1440.png`, `agro-v2-prod-dashboard-390.png`.
+- Integración: commits `ea6adb6`…`ca39974` en `feat/diseno-editorial-movil`; merge `--no-ff` `04df5e9` en `master`; deploy de producción Ready `agrocontrol-c32b7wxbt-benchavs-projects.vercel.app` (assets `index-u2grFeAG.js` / `index-CF3QkcKT.css`), verificado en navegador el 2026-12-17.
