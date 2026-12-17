@@ -1,73 +1,74 @@
-# Welcome to your Lovable project
+# AgroControl
 
-## Project info
+Demo de portafolio de una plataforma de gestión agrícola: monitorea lotes de cultivo, diseña tu
+sistema de riego por goteo, consulta recomendaciones de siembra y comparte en la comunidad.
 
-**URL**: https://lovable.dev/projects/a6eac6eb-2ad0-46bf-8e9c-90240a46315b
+**Demo en vivo:** https://agrocontrol-tan.vercel.app
 
-## How can I edit this code?
+> Proyecto demo 100 % frontend (sin backend). Los datos son de ejemplo y la sesión/perfil se guardan
+> solo en tu navegador.
 
-There are several ways of editing your application.
+## Módulos
 
-**Use Lovable**
+- **Acceso y registro:** validación de formularios, mostrar/ocultar contraseña, fortaleza de
+  contraseña, sesión con «mantener sesión abierta» y modo demo.
+- **Dashboard:** KPIs, producción histórica, distribución de cultivos, progreso de crecimiento,
+  estado de la huerta y alertas recientes.
+- **Control de cultivos:** resumen de lotes y plantas, búsqueda, filtro por estado y CRUD de lotes
+  (crear, editar y eliminar) en un diálogo accesible.
+- **Gestión de riego:** configurador de riego por goteo que calcula materiales, goteros y caudal
+  diario, con esquema de instalación y dos modelos 3D interactivos.
+- **Catálogo de cultivos:** fichas con búsqueda, filtro, estado, notas de manejo y detalle.
+- **Recomendaciones:** combinaciones para espacios de 2 × 2 m y 4 × 4 m, con distribución sugerida
+  y consejos.
+- **Comunidad:** chat funcional con envío de mensajes y autoscroll, temas populares y normas.
+- **Perfil:** edición de datos personales, preferencias de notificación, cambio de contraseña y
+  estadísticas.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a6eac6eb-2ad0-46bf-8e9c-90240a46315b) and start prompting.
+## Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- React 18 + TypeScript + Vite 5
+- Tailwind CSS 3 + shadcn/ui (Radix UI) + Lucide Icons
+- Recharts para visualizaciones
+- React Router 6, Sonner (toasts), React Query (proveedor base)
+- Vitest para pruebas unitarias de la lógica de riego
 
-**Use your preferred IDE**
+## Desarrollo
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
+npm run dev        # servidor local en http://localhost:7474
+npm test           # pruebas unitarias
+npm run build      # build de producción
+npm run preview    # sirve el build localmente
 ```
 
-**Edit a file directly in GitHub**
+### Modo demo
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Para entrar usa cualquier correo válido y cualquier contraseña. Los lotes editados, el perfil y las
+notificaciones viven únicamente en el estado/localStorage del navegador.
 
-**Use GitHub Codespaces**
+## Estructura
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+src/
+  components/     UI, layout (AppLayout/AppSidebar), auth, marca y motion
+  data/           datos de ejemplo (lotes, notificaciones, gráficas, chat)
+  hooks/          use-session, use-mobile
+  lib/            lógica pura (auth demo, cálculo de riego, utils)
+  models/         tipos del dominio
+  pages/          Dashboard, Cultivos, Riego, Catalogo, Recomendaciones, Comunidad, Perfil, auth
+docs/plans/       plan de rediseño con etapas y evidencia de QA
+```
 
-## What technologies are used for this project?
+## Diseño
 
-This project is built with:
+- Paleta «agrotech»: verde bosque, lima y papel cálido; tokens HSL en `src/index.css`.
+- Tipografía editorial: **Fraunces** para titulares y **Plus Jakarta Sans** para interfaz.
+- Barra lateral oscura con estado activo, header sticky con notificaciones y menú de usuario.
+- Componentes de motion accesibles (`Reveal`, `AnimatedNumber`, `ProgressRing`) que respetan
+  `prefers-reduced-motion`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Despliegue
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/a6eac6eb-2ad0-46bf-8e9c-90240a46315b) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Configurado para Vercel (`vercel.json` con rewrites SPA). Cada push a `master` redepliega la demo.

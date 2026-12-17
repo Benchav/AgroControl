@@ -41,11 +41,11 @@ Capturas base en `/home/jb/workspace/agro-before-*.png` (tomadas de la URL de pr
 - [x] **E4 · Dashboard**: KPIs consistentes, gráficas con leyenda/unidades/tooltip, alertas, estado de la huerta. Gate: gates + QA (contadores finales 10/5 días/245 L/2, 6 barras, 5 segmentos, tooltip “Mar · 68 kg”, anillo 83 %, 390/1440 sin overflow).
 - [x] **E5 · Control de cultivos**: resumen, búsqueda/filtro, grid de tarjetas, diálogo crear/editar/eliminar con validación. Gate: gates + QA (crear lote → 11/130, editar L001, búsqueda “pepino” → 1, filtro Alerta → 1, empty state, móvil 390 sin overflow).
 - [x] **E6 · Riego**: hero, configurador con validación, resultados con SVG esquemático, 3D y beneficios. Gate: gates + QA (4×2 → 8 m² / 6 líneas / 80 goteros / 160 L/día con 30 min por sesión, validación vacía, guardar con toast, SVG, iframes 3D cargan, móvil 390 sin overflow, tests 4/4).
-- [ ] **E7 · Catálogo**: búsqueda, tarjetas correctas (sin campos cruzados), detalle con notas. Gate: gates + QA.
-- [ ] **E8 · Recomendaciones**: segmentador 2×2/4×4, tarjetas con chips de plantas, CTA funcional. Gate: gates + QA.
-- [ ] **E9 · Comunidad**: chat funcional (envío real + autoscroll), temas y normas. Gate: gates + QA (enviar mensaje).
-- [ ] **E10 · Perfil**: hero de usuario, formularios funcionales con toasts, switches, seguridad, estadísticas. Gate: gates + QA.
-- [ ] **E11 · Cierre**: `NotFound`, README, limpieza de artefactos Lovable. Gate: gates + QA final (390/768/1440, sin overflow, foco visible, contraste, targets ≥ 44 px).
+- [x] **E7 · Catálogo**: búsqueda, tarjetas correctas (sin campos cruzados), detalle con notas. Gate: gates + QA (10 tarjetas, búsqueda “albahaca” → 1, ficha con notas, CTA a `/cultivos`, 390/768/1440 sin overflow).
+- [x] **E8 · Recomendaciones**: segmentador 2×2/4×4, tarjetas con chips de plantas, CTA funcional. Gate: gates + QA (toggle 4×4 cambia las 3 tarjetas y `aria-pressed`, CTA abre el diálogo en `/cultivos?nuevo=1`, móvil sin overflow).
+- [x] **E9 · Comunidad**: chat funcional (envío real + autoscroll), temas y normas. Gate: gates + QA (mensaje propio agregado con hora y autoscroll, toast en temas, fix overflow móvil 390 = 390).
+- [x] **E10 · Perfil**: hero de usuario, formularios funcionales con toasts, switches, seguridad, estadísticas. Gate: gates + QA (guardar perfil actualiza hero/header/sidebar vía sesión reactiva, contraseña validada + toast, switch cambia, 390 sin overflow).
+- [x] **E11 · Cierre**: `NotFound`, README, limpieza de artefactos Lovable. Gate: gates + QA final (30/30 rutas 390/768/1440 sin overflow, foco visible con Tab real, contraste 15.37/5.65/7.07:1, login→dashboard, logout limpia sesión, registro OK).
 - [ ] **E12 · Integración**: merge `--no-ff` a `master`, push, verificar deploy de producción y URL. (Solicitado: la demo debe verse actualizada en el portafolio.)
 
 ## Criterios de aceptación

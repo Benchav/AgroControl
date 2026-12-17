@@ -13,7 +13,6 @@ import Comunidad from "./pages/Comunidad";
 import Perfil from "./pages/Perfil";
 import NotFound from "./pages/NotFound";
 import Loguin from "./pages/Loguin";
-// Asegúrate de colocar el archivo RegistroUsuario.tsx en ./pages o ajustar la importación
 import Register from "./pages/Register";
 
 const queryClient = new QueryClient();
@@ -25,10 +24,9 @@ const App = () => (
       <Sonner position="top-right" richColors closeButton />
       <BrowserRouter>
         <Routes>
-          {/* Rutas públicas de Auth (no envueltas en AppLayout) */}
-          <Route path="/" element={<Loguin />} /> 
-          {/* Si prefieres otro path para registro puedes cambiar /registro */}
-          <Route path="/registro" element={<Register />} /> 
+          {/* Rutas públicas de acceso (sin AppLayout) */}
+          <Route path="/" element={<Loguin />} />
+          <Route path="/registro" element={<Register />} />
 
           {/* Rutas principales envueltas en layout */}
           <Route path="/dashboard" element={<AppLayout><Dashboard /></AppLayout>} />
