@@ -1,203 +1,357 @@
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Leaf,
+  MapPin,
+  Search,
+  Sprout,
+} from "lucide-react";
+import { PageHeader } from "@/components/PageHeader";
+import { Reveal } from "@/components/motion/Reveal";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Search, Sun, Droplets, Clock } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { plantsData } from "@/data/plants_data";
+import type { PlantLote, PlantState } from "@/models/plants_model";
+import { cn } from "@/lib/utils";
 
-// const plantas = [
-//   {
-//     id: 1,
-//     nombre: "Tomate Cherry",
-//     nombreCientifico: "Solanum lycopersicum var. cerasiforme",
-//     imagen: "🍅",
-//     luz: "Pleno sol",
-//     agua: "Moderada",
-//     ph: "6.0 - 6.8",
-//     cosecha: "60-80 días",
-//     espacio: "60cm entre plantas",
-//     descripcion: "Ideal para espacios pequeños, produce abundantes frutos dulces.",
-//   },
-//   {
-//     id: 2,
-//     nombre: "Lechuga Romana",
-//     nombreCientifico: "Lactuca sativa var. longifolia",
-//     imagen: "🥬",
-//     luz: "Sol parcial",
-//     agua: "Alta",
-//     ph: "6.0 - 7.0",
-//     cosecha: "45-55 días",
-//     espacio: "30cm entre plantas",
-//     descripcion: "Crujiente y nutritiva, perfecta para ensaladas frescas.",
-//   },
-//   {
-//     id: 3,
-//     nombre: "Pimiento Rojo",
-//     nombreCientifico: "Capsicum annuum",
-//     imagen: "🫑",
-//     luz: "Pleno sol",
-//     agua: "Moderada",
-//     ph: "6.0 - 6.8",
-//     cosecha: "70-90 días",
-//     espacio: "45cm entre plantas",
-//     descripcion: "Rico en vitamina C, excelente para cocinar y ensaladas.",
-//   },
-//   {
-//     id: 4,
-//     nombre: "Zanahoria",
-//     nombreCientifico: "Daucus carota",
-//     imagen: "🥕",
-//     luz: "Pleno sol",
-//     agua: "Moderada",
-//     ph: "6.0 - 6.8",
-//     cosecha: "70-80 días",
-//     espacio: "10cm entre plantas",
-//     descripcion: "Raíz dulce y crujiente, rica en betacaroteno.",
-//   },
-//   {
-//     id: 5,
-//     nombre: "Albahaca",
-//     nombreCientifico: "Ocimum basilicum",
-//     imagen: "🌿",
-//     luz: "Pleno sol",
-//     agua: "Moderada",
-//     ph: "6.0 - 7.5",
-//     cosecha: "30-40 días",
-//     espacio: "25cm entre plantas",
-//     descripcion: "Aromática y sabrosa, esencial en la cocina mediterránea.",
-//   },
-//   {
-//     id: 6,
-//     nombre: "Rábano",
-//     nombreCientifico: "Raphanus sativus",
-//     imagen: "🔴",
-//     luz: "Sol parcial",
-//     agua: "Moderada",
-//     ph: "6.0 - 7.0",
-//     cosecha: "25-30 días",
-//     espacio: "5cm entre plantas",
-//     descripcion: "De crecimiento rápido, crujiente y picante.",
-//   },
-// ];
+const estadoStyles: Record<string, string> = {
+  Saludable: "border-success/25 bg-success/10 text-success",
+  Creciendo: "border-water/25 bg-water/10 text-water",
+  Alerta: "border-warning/25 bg-warning/10 text-warning",
+};
+
+const filtrosEstado: { value: "todos" | PlantState; label: string }[] = [
+  { value: "todos", label: "Todos los estados" },
+  { value: "Saludable", label: "Saludables" },
+  { value: "Creciendo", label: "En crecimiento" },
+  { value: "Alerta", label: "En alerta" },
+];
+
+function formatUbicacion(ubicacion: string): string {
+  if (ubicacion === "2x2") return "2 × 2 m";
+  if (ubicacion === "4x4") return "4 × 4 m";
+  if (ubicacion === "maceta") return "Maceta";
+  return ubicacion;
+}
+
+function formatFecha(value: string): string {
+  if (!value) return "Sin fecha";
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric" }).format(date);
+}
+
+/** Divide una nota "Clave: valor" en etiqueta y detalle. */
+function splitNota(nota: string): { label: string | null; value: string } {
+  const index = nota.indexOf(":");
+  if (index <= 0 || index > 24) return { label: null, value: nota };
+  return { label: nota.slice(0, index).trim(), value: nota.slice(index + 1).trim() };
+}
 
 export default function Catalogo() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedPlanta, setSelectedPlanta] = useState<typeof plantsData[0] | null>(null);
+  const [search, setSearch] = useState("");
+  const [estadoFilter, setEstadoFilter] = useState<"todos" | PlantState>("todos");
+  const [selectedPlanta, setSelectedPlanta] = useState<PlantLote | null>(null);
 
-  const filteredPlantas = plantsData.filter((planta) =>
-    planta.nombre.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredPlantas = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    return plantsData.filter((planta) => {
+      const matchesEstado = estadoFilter === "todos" || planta.estado === estadoFilter;
+      const matchesSearch =
+        !term ||
+        [planta.nombre, planta.planta, ...(planta.notas ?? [])].some((value) =>
+          value.toLowerCase().includes(term),
+        );
+      return matchesEstado && matchesSearch;
+    });
+  }, [search, estadoFilter]);
+
+  const notas = selectedPlanta?.notas ?? [];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold text-foreground mb-2">Catálogo de Plantas</h2>
-        <p className="text-muted-foreground">Explora las hortalizas disponibles para tu huerta</p>
-      </div>
+    <div className="space-y-6 lg:space-y-7">
+      <PageHeader
+        eyebrow="Conocimiento"
+        title="Catálogo de cultivos"
+        description="Explora los cultivos de tu huerta, su estado y las notas de manejo de cada uno."
+      />
 
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          placeholder="Buscar plantas..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10"
-        />
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredPlantas.map((planta) => (
-          <Card 
-            key={planta.id}
-            className="cursor-pointer hover:shadow-lg transition-all hover:-translate-y-1"
-            onClick={() => setSelectedPlanta(planta)}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="relative flex-1">
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
+          />
+          <label htmlFor="buscar-catalogo" className="sr-only">
+            Buscar cultivos
+          </label>
+          <Input
+            id="buscar-catalogo"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar por cultivo, beneficio o uso…"
+            className="h-11 rounded-xl border-border/80 bg-card pl-10 text-sm shadow-none"
+          />
+        </div>
+        <Select value={estadoFilter} onValueChange={(value) => setEstadoFilter(value as typeof estadoFilter)}>
+          <SelectTrigger
+            aria-label="Filtrar por estado"
+            className="h-11 w-full rounded-xl border-border/80 bg-card text-sm lg:w-[210px]"
           >
-            <CardHeader>
-              <div className="text-6xl mb-4 text-center">{planta.imagen}</div>
-              <CardTitle className="text-center">{planta.nombre}</CardTitle>
-              <p className="text-xs text-muted-foreground text-center italic">
-                {planta.planta}
-              </p>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2 text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-muted-foreground">
-                    <Sun className="h-4 w-4" />
-                    Luz
-                  </span>
-                  <Badge variant="secondary">{planta.plantas}</Badge>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-muted-foreground">
-                    <Droplets className="h-4 w-4" />
-                    Agua
-                  </span>
-                  <Badge variant="secondary">{planta.fechaSiembra}</Badge>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-muted-foreground">
-                    <Clock className="h-4 w-4" />
-                    Cosecha
-                  </span>
-                  <Badge variant="secondary">{planta.diasTranscurridos}</Badge>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+            <SelectValue placeholder="Todos los estados" />
+          </SelectTrigger>
+          <SelectContent className="rounded-xl">
+            {filtrosEstado.map((filtro) => (
+              <SelectItem key={filtro.value} value={filtro.value} className="rounded-lg">
+                {filtro.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <p className="shrink-0 text-xs text-muted-foreground lg:ml-2">
+          <span className="font-semibold text-foreground">{filteredPlantas.length}</span> de {plantsData.length}{" "}
+          cultivos
+        </p>
       </div>
 
-      {/* Detail Dialog */}
-      <Dialog open={!!selectedPlanta} onOpenChange={() => setSelectedPlanta(null)}>
-        <DialogContent className="sm:max-w-[500px]">
-          <DialogHeader>
-            <DialogTitle className="text-center">
-              <div className="text-6xl mb-2">{selectedPlanta?.imagen}</div>
-              {selectedPlanta?.nombre}
-            </DialogTitle>
-            <p className="text-sm text-muted-foreground text-center italic">
-              {selectedPlanta?.planta}
+      {filteredPlantas.length === 0 ? (
+        <Card className="rounded-2xl border-dashed border-border bg-card/60">
+          <CardContent className="flex flex-col items-center justify-center px-6 py-16 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+              <Search className="h-6 w-6" />
+            </span>
+            <h3 className="mt-4 font-display text-xl font-semibold text-foreground">Sin resultados</h3>
+            <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
+              Prueba con otro cultivo o cambia el filtro de estado.
             </p>
-          </DialogHeader>
+            <Button
+              variant="outline"
+              className="mt-5 h-11 rounded-xl"
+              onClick={() => {
+                setSearch("");
+                setEstadoFilter("todos");
+              }}
+            >
+              Limpiar filtros
+            </Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {filteredPlantas.map((planta, index) => (
+            <Reveal key={planta.id} delay={Math.min(index, 6) * 45}>
+              <Card
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedPlanta(planta)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelectedPlanta(planta);
+                  }
+                }}
+                className="group flex h-full cursor-pointer flex-col rounded-2xl border-border/70 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <CardContent className="flex h-full flex-col p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-muted text-3xl">
+                      {planta.imagen}
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                        estadoStyles[planta.estado] ?? "border-border bg-muted text-muted-foreground",
+                      )}
+                    >
+                      <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-current" />
+                      {planta.estado}
+                    </Badge>
+                  </div>
+
+                  <div className="mt-4">
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
+                      {planta.nombre}
+                    </h3>
+                    <p className="mt-0.5 text-[13px] font-medium text-muted-foreground">{planta.planta}</p>
+                  </div>
+
+                  {notas.length > 0 && (
+                    <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
+                      {planta.notas?.[0]}
+                    </p>
+                  )}
+
+                  <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-border/70 pt-4">
+                    <div>
+                      <dt className="text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                        Días
+                      </dt>
+                      <dd className="mt-0.5 text-[13px] font-semibold text-foreground">{planta.diasTranscurridos}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                        Área
+                      </dt>
+                      <dd className="mt-0.5 text-[13px] font-semibold text-foreground">
+                        {formatUbicacion(planta.ubicacion)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                        Plantas
+                      </dt>
+                      <dd className="mt-0.5 text-[13px] font-semibold text-foreground">{planta.plantas}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-border/70 pt-3.5 text-[13px] font-semibold text-primary">
+                    Ver ficha completa
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      )}
+
+      <Dialog open={!!selectedPlanta} onOpenChange={(open) => !open && setSelectedPlanta(null)}>
+        <DialogContent className="max-h-[92svh] w-[calc(100vw-1.5rem)] gap-0 overflow-y-auto rounded-2xl border-border/70 p-0 scrollbar-slim sm:max-w-[580px] sm:w-full">
           {selectedPlanta && (
-            <div className="space-y-4">
-              <p className="text-muted-foreground">{selectedPlanta.notas}</p>
-              
-              <div className="space-y-3">
-                <h4 className="font-semibold">Requerimientos</h4>
-                <div className="grid grid-cols-2 gap-3 text-sm">
-                  <div className="p-3 bg-muted rounded-lg">
-                    <p className="text-muted-foreground mb-1">Luz</p>
-                    <p className="font-medium">{selectedPlanta.fechaSiembra}</p>
-                  </div>
-                  <div className="p-3 bg-muted rounded-lg">
-                    <p className="text-muted-foreground mb-1">Agua</p>
-                    <p className="font-medium">{selectedPlanta.diasTranscurridos}</p>
-                  </div>
-                  <div className="p-3 bg-muted rounded-lg">
-                    <p className="text-muted-foreground mb-1">pH del Suelo</p>
-                    <p className="font-medium">{selectedPlanta.estado}</p>
-                  </div>
-                  <div className="p-3 bg-muted rounded-lg">
-                    <p className="text-muted-foreground mb-1">Tiempo</p>
-                    <p className="font-medium">{selectedPlanta.ubicacion}</p>
+            <>
+              <DialogHeader className="border-b border-border/70 p-6 pb-5 text-left">
+                <div className="flex items-start gap-4">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-muted text-3xl">
+                    {selectedPlanta.imagen}
+                  </span>
+                  <div className="min-w-0">
+                    <DialogTitle className="font-display text-2xl font-semibold tracking-tight">
+                      {selectedPlanta.nombre}
+                    </DialogTitle>
+                    <DialogDescription className="mt-0.5 text-[13px] font-medium">
+                      Variedad: {selectedPlanta.planta}
+                    </DialogDescription>
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "mt-2 rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                        estadoStyles[selectedPlanta.estado] ?? "border-border bg-muted text-muted-foreground",
+                      )}
+                    >
+                      <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-current" />
+                      {selectedPlanta.estado}
+                    </Badge>
                   </div>
                 </div>
-              </div>
+              </DialogHeader>
 
-              <div className="p-3 bg-primary/10 rounded-lg border border-primary/20">
-                <p className="text-sm">
-                  <span className="font-medium">Espacio requerido:</span> {selectedPlanta.planta}
-                </p>
-              </div>
+              <div className="space-y-5 p-6">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
+                    <Calendar className="h-4 w-4 text-primary" />
+                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      Días en huerta
+                    </p>
+                    <p className="mt-0.5 font-display text-xl font-semibold text-foreground">
+                      {selectedPlanta.diasTranscurridos}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
+                    <MapPin className="h-4 w-4 text-primary" />
+                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      Área
+                    </p>
+                    <p className="mt-0.5 font-display text-lg font-semibold text-foreground">
+                      {formatUbicacion(selectedPlanta.ubicacion)}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
+                    <Sprout className="h-4 w-4 text-primary" />
+                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      Plantas
+                    </p>
+                    <p className="mt-0.5 font-display text-xl font-semibold text-foreground">
+                      {selectedPlanta.plantas}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
+                    <Leaf className="h-4 w-4 text-primary" />
+                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      Siembra
+                    </p>
+                    <p className="mt-1 text-[13px] font-semibold text-foreground">
+                      {formatFecha(selectedPlanta.fechaSiembra)}
+                    </p>
+                  </div>
+                </div>
 
-              <div className="flex gap-2">
-                <Button className="flex-1">Crear Lote con esta Planta</Button>
+                <div>
+                  <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <Leaf className="h-4 w-4 text-primary" />
+                    Notas de cultivo
+                  </h4>
+                  {notas.length > 0 ? (
+                    <ul className="mt-3 space-y-2">
+                      {notas.map((nota, index) => {
+                        const { label, value } = splitNota(nota);
+                        return (
+                          <li
+                            key={`${selectedPlanta.id}-${index}`}
+                            className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-card px-3.5 py-2.5"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                            <p className="text-[13px] leading-relaxed text-foreground">
+                              {label && <span className="font-semibold">{label}: </span>}
+                              {value}
+                            </p>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : (
+                    <p className="mt-2 text-[13px] text-muted-foreground">
+                      Este cultivo todavía no tiene notas registradas.
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-col-reverse gap-2 border-t border-border/70 pt-4 sm:flex-row sm:justify-end">
+                  <Button
+                    variant="outline"
+                    className="h-11 rounded-xl px-4 text-[13px] font-semibold"
+                    onClick={() => setSelectedPlanta(null)}
+                  >
+                    Cerrar
+                  </Button>
+                  <Button asChild className="h-11 rounded-xl px-5 text-[13px] font-semibold">
+                    <Link to="/cultivos" onClick={() => setSelectedPlanta(null)}>
+                      <Sprout className="h-4 w-4" />
+                      Ir a control de cultivos
+                    </Link>
+                  </Button>
+                </div>
               </div>
-            </div>
+            </>
           )}
         </DialogContent>
       </Dialog>
