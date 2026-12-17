@@ -21,7 +21,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { clearSession, getSession, initialsFromName } from "@/lib/auth";
+import { clearSession, initialsFromName } from "@/lib/auth";
+import { useSession } from "@/hooks/use-session";
 import { notificationsData } from "@/data/notification_data";
 import type { NotificationState } from "@/models/notification_model";
 
@@ -44,7 +45,7 @@ const stateStyles: Record<NotificationState, { icon: typeof Info; chip: string; 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const user = getSession();
+  const user = useSession();
   const current = routeMeta[pathname] ?? { section: "AgroControl", label: "Panel" };
   const [unread, setUnread] = useState(notificationsData.length);
 

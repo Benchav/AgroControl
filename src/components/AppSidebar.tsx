@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { BrandLogo } from "@/components/BrandLogo";
-import { clearSession, getSession, initialsFromName } from "@/lib/auth";
+import { clearSession, initialsFromName } from "@/lib/auth";
+import { useSession } from "@/hooks/use-session";
 
 const groups = [
   {
@@ -49,7 +50,7 @@ export function AppSidebar() {
   const isCollapsed = state === "collapsed";
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const user = getSession();
+  const user = useSession();
 
   const handleLogout = () => {
     clearSession();

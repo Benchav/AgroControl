@@ -7,6 +7,12 @@ export type AgroUser = {
 const USER_KEY = "agrocontrol_user";
 const TOKEN_KEY = "auth_token";
 
+function emitSessionChange() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("agrocontrol:session"));
+  }
+}
+
 export const DEFAULT_USER: AgroUser = {
   name: "Juan Pérez",
   email: "juan@agrocontrol.com",
@@ -47,6 +53,7 @@ export function saveSession({
   } catch {
     /* almacenamiento no disponible: la demo sigue funcionando en memoria */
   }
+  emitSessionChange();
   return user;
 }
 
@@ -76,6 +83,7 @@ export function updateSession(patch: Partial<AgroUser>): AgroUser {
   } catch {
     /* noop */
   }
+  emitSessionChange();
   return next;
 }
 
@@ -87,6 +95,7 @@ export function clearSession() {
   } catch {
     /* noop */
   }
+  emitSessionChange();
 }
 
 export function initialsFromName(name: string): string {

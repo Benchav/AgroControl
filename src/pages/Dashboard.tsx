@@ -40,7 +40,7 @@ import {
   tooltipLabelStyle,
   tooltipStyle,
 } from "@/data/dashboard_data";
-import { getSession } from "@/lib/auth";
+import { useSession } from "@/hooks/use-session";
 import { cn } from "@/lib/utils";
 
 const axisTick = { fill: "hsl(var(--muted-foreground))", fontSize: 12 };
@@ -63,7 +63,7 @@ function todayLabel() {
 }
 
 export default function Dashboard() {
-  const user = getSession();
+  const user = useSession();
   const firstName = user.name.split(" ")[0];
 
   const totalLotes = plantsData.length;
