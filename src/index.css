@@ -44,8 +44,8 @@
     --water: 199 72% 38%;
     --water-foreground: 0 0% 100%;
 
-    --border: 150 14% 86%;
-    --input: 150 14% 82%;
+    --border: 150 14% 84%;
+    --input: 150 12% 72%;
     --ring: 152 55% 30%;
 
     --radius: 1rem;
@@ -121,6 +121,14 @@
   ::selection {
     background: hsl(95 55% 66% / 0.35);
   }
+}
+
+/* Fondo de la barra lateral (incluye el sheet móvil de shadcn) */
+[data-sidebar="sidebar"] {
+  background-color: hsl(var(--sidebar-background));
+  background-image:
+    radial-gradient(70% 45% at 8% 0%, hsl(150 55% 32% / 0.42) 0%, transparent 68%),
+    radial-gradient(55% 40% at 100% 100%, hsl(168 55% 24% / 0.45) 0%, transparent 70%);
 }
 
 @layer utilities {

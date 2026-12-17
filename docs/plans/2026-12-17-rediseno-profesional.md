@@ -36,8 +36,8 @@ Capturas base en `/home/jb/workspace/agro-before-*.png` (tomadas de la URL de pr
 ## Etapas (un commit atómico por etapa)
 
 - [x] **E1 · Sistema de diseño y base**: tokens CSS, Tailwind (fuentes, radios, sombras, keyframes), `index.html` (SEO/lang/fuente/favicon), `BrandLogo`, `Reveal`, `AnimatedNumber`, `ProgressRing`, `PageHeader`, `lib/riego.ts` + tests Vitest, quitar Lovable. Gate: `npm test` (3/3), `tsc`, `build` OK.
-- [ ] **E2 · Autenticación**: `AuthShell`, rediseño de `Loguin` y `Register` (validación, mostrar contraseña, loading, toasts, navegación SPA). Gate: gates + QA navegador 390/1440.
-- [ ] **E3 · Shell de aplicación**: `AppSidebar` (grupos, activo, usuario, salir), `AppLayout` (header sticky con notificaciones y menú de usuario, main responsive). Gate: gates + QA.
+- [x] **E2 · Autenticación**: `AuthShell`, rediseño de `Loguin` y `Register` (validación, mostrar contraseña, loading, toasts, navegación SPA). Gate: gates + QA navegador 390/1440 (sin overflow, validación y login → `/dashboard` verificados).
+- [x] **E3 · Shell de aplicación**: `AppSidebar` (grupos, activo, usuario, salir), `AppLayout` (header sticky con notificaciones y menú de usuario, main responsive). Gate: gates + QA (7 enlaces de 44 px, colapso 40 px, sheet móvil 288 px con cierre, badge de notificaciones funcional).
 - [ ] **E4 · Dashboard**: KPIs consistentes, gráficas con leyenda/unidades/tooltip, alertas, estado de la huerta. Gate: gates + QA (valores finales de contadores).
 - [ ] **E5 · Control de cultivos**: resumen, búsqueda/filtro, grid de tarjetas, diálogo crear/editar/eliminar con validación. Gate: gates + QA (crear lote).
 - [ ] **E6 · Riego**: hero, configurador con validación, resultados con SVG esquemático, 3D y beneficios. Gate: gates + QA (cálculo).

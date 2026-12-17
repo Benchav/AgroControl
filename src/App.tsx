@@ -22,7 +22,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
-      <Sonner />
+      <Sonner position="top-right" richColors closeButton />
       <BrowserRouter>
         <Routes>
           {/* Rutas públicas de Auth (no envueltas en AppLayout) */}

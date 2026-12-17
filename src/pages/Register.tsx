@@ -1,4 +1,11 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Sparkles, User } from "lucide-react";
+import { toast } from "sonner";
+import { AuthShell } from "@/components/auth/AuthShell";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { saveSession } from "@/lib/auth";
 
 type FormState = {
   nombre: string;
@@ -8,6 +15,25 @@ type FormState = {
   acepto: boolean;
 };
 
+type FormErrors = Partial<Record<keyof FormState, string>>;
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function passwordStrength(password: string) {
+  let score = 0;
+  if (password.length >= 8) score += 1;
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score += 1;
+  if (/\d/.test(password) || /[^A-Za-z0-9]/.test(password)) score += 1;
+  return score;
+}
+
+const strengthMeta = [
+  { label: "Muy corta", color: "bg-destructive", text: "text-destructive" },
+  { label: "Débil", color: "bg-destructive", text: "text-destructive" },
+  { label: "Aceptable", color: "bg-warning", text: "text-warning" },
+  { label: "Fuerte", color: "bg-success", text: "text-success" },
+];
+
 export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: FormState) => void }) {
   const [form, setForm] = useState<FormState>({
     nombre: "",
@@ -16,156 +42,270 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
     confirmar: "",
     acepto: false,
   });
-  const [errors, setErrors] = useState<Partial<FormState>>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const strength = useMemo(() => passwordStrength(form.password), [form.password]);
+  const strengthInfo = strengthMeta[form.password ? strength : 0];
+
+  const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
 
   const validate = (): boolean => {
-    const e: Partial<FormState> = {};
-    if (!form.nombre.trim()) e.nombre = "El nombre es obligatorio.";
-    if (!form.correo.trim()) e.correo = "El correo es obligatorio.";
-    else if (!emailRegex.test(form.correo)) e.correo = "Introduce un correo válido.";
-    if (!form.password) e.password = "La contraseña es obligatoria.";
-    else if (form.password.length < 8) e.password = "La contraseña debe tener al menos 8 caracteres.";
-    if (form.confirmar !== form.password) e.confirmar = "Las contraseñas no coinciden.";
-    if (!form.acepto) (e.acepto as any) = "Debes aceptar los términos.";
-    setErrors(e);
-    return Object.keys(e).length === 0;
+    const next: FormErrors = {};
+    if (!form.nombre.trim()) next.nombre = "El nombre es obligatorio.";
+    const correo = form.correo.trim().toLowerCase();
+    if (!correo) next.correo = "El correo es obligatorio.";
+    else if (!emailRegex.test(correo)) next.correo = "Introduce un correo válido.";
+    if (!form.password) next.password = "La contraseña es obligatoria.";
+    else if (form.password.length < 8) next.password = "Usa al menos 8 caracteres.";
+    if (form.confirmar !== form.password) next.confirmar = "Las contraseñas no coinciden.";
+    if (!form.acepto) next.acepto = "Debes aceptar los términos para continuar.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
-  const handleChange = (k: keyof FormState, value: string | boolean) => {
-    setForm((s) => ({ ...s, [k]: value }));
-    setErrors((prev) => ({ ...prev, [k]: undefined }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setMessage(null);
+  const handleSubmit = async (ev: React.FormEvent) => {
+    ev.preventDefault();
     if (!validate()) return;
     setSubmitting(true);
     try {
-      await new Promise((r) => setTimeout(r, 900));
-      setMessage("Cuenta creada con éxito.");
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      const user = saveSession({
+        email: form.correo,
+        name: form.nombre,
+        remember: true,
+      });
       onSuccess?.(form);
-      setForm({ nombre: "", correo: "", password: "", confirmar: "", acepto: false });
-    } catch (err) {
-      setMessage("Ocurrió un error. Intenta de nuevo más tarde.");
+      toast.success("Cuenta creada", {
+        description: `Todo listo, ${user.name}. Explora tu nueva huerta.`,
+      });
+      navigate("/dashboard");
+    } catch {
+      toast.error("No se pudo crear la cuenta", {
+        description: "Intenta de nuevo en unos segundos.",
+      });
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6">
-      <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-10">
-        {/* Logo */}
-        <div className="flex flex-col items-center mb-6">
-          {/* Coloca AgroControl_Log.png en /public para que se cargue desde '/AgroControl_Log.png' */}
-          <img src="/AgroControl_Log.png" alt="AgroControl" className="h-16 object-contain" />
+    <AuthShell>
+      <div className="mb-6 hidden lg:block">
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.06] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse-soft" />
+          Nueva cuenta
+        </span>
+      </div>
+
+      <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-[2.4rem] sm:leading-[1.1]">
+        Crea tu cuenta
+      </h1>
+      <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
+        Empieza a gestionar tus cultivos, tu riego y tus recomendaciones en un solo lugar.
+      </p>
+
+      <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4">
+        <div>
+          <label htmlFor="nombre" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+            Nombre completo
+          </label>
+          <div className="relative">
+            <User
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              id="nombre"
+              autoComplete="name"
+              value={form.nombre}
+              onChange={(e) => setField("nombre", e.target.value)}
+              placeholder="Ej. María García"
+              aria-invalid={!!errors.nombre}
+              className={`h-12 rounded-xl border-input bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+                errors.nombre ? "border-destructive" : ""
+              }`}
+            />
+          </div>
+          {errors.nombre && <p className="mt-1.5 text-[13px] font-medium text-destructive">{errors.nombre}</p>}
         </div>
 
-        <h1 className="text-3xl font-semibold text-green-900 text-center mb-6">Crea tu Cuenta</h1>
+        <div>
+          <label htmlFor="correo" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+            Correo electrónico
+          </label>
+          <div className="relative">
+            <Mail
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              id="correo"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={form.correo}
+              onChange={(e) => setField("correo", e.target.value)}
+              placeholder="tu@correo.com"
+              aria-invalid={!!errors.correo}
+              className={`h-12 rounded-xl border-input bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+                errors.correo ? "border-destructive" : ""
+              }`}
+            />
+          </div>
+          {errors.correo && <p className="mt-1.5 text-[13px] font-medium text-destructive">{errors.correo}</p>}
+        </div>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="space-y-4">
-            <div>
-              <label className="sr-only" htmlFor="nombre">Nombre completo</label>
-              <input
-                id="nombre"
-                value={form.nombre}
-                onChange={(e) => handleChange("nombre", e.target.value)}
-                placeholder="Nombre Completo"
-                className={`w-full border rounded-md px-4 py-3 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-200 ${
-                  errors.nombre ? "border-red-400" : "border-gray-200"
-                }`}
-                aria-invalid={!!errors.nombre}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="password" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+              Contraseña
+            </label>
+            <div className="relative">
+              <Lock
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
               />
-              {errors.nombre && <p className="text-sm text-red-500 mt-1">{errors.nombre}</p>}
-            </div>
-
-            <div>
-              <label className="sr-only" htmlFor="correo">Correo</label>
-              <input
-                id="correo"
-                type="email"
-                value={form.correo}
-                onChange={(e) => handleChange("correo", e.target.value)}
-                placeholder="Correo Electrónico"
-                className={`w-full border rounded-md px-4 py-3 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-200 ${
-                  errors.correo ? "border-red-400" : "border-gray-200"
-                }`}
-                aria-invalid={!!errors.correo}
-              />
-              {errors.correo && <p className="text-sm text-red-500 mt-1">{errors.correo}</p>}
-            </div>
-
-            <div>
-              <label className="sr-only" htmlFor="password">Contraseña</label>
-              <input
+              <Input
                 id="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
                 value={form.password}
-                onChange={(e) => handleChange("password", e.target.value)}
-                placeholder="Contraseña"
-                className={`w-full border rounded-md px-4 py-3 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-200 ${
-                  errors.password ? "border-red-400" : "border-gray-200"
-                }`}
+                onChange={(e) => setField("password", e.target.value)}
+                placeholder="Mín. 8 caracteres"
                 aria-invalid={!!errors.password}
-              />
-              {errors.password && <p className="text-sm text-red-500 mt-1">{errors.password}</p>}
-            </div>
-
-            <div>
-              <label className="sr-only" htmlFor="confirmar">Confirmar contraseña</label>
-              <input
-                id="confirmar"
-                type="password"
-                value={form.confirmar}
-                onChange={(e) => handleChange("confirmar", e.target.value)}
-                placeholder="Confirmar Contraseña"
-                className={`w-full border rounded-md px-4 py-3 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-200 ${
-                  errors.confirmar ? "border-red-400" : "border-gray-200"
+                className={`h-12 rounded-xl border-input bg-card pl-11 pr-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+                  errors.password ? "border-destructive" : ""
                 }`}
-                aria-invalid={!!errors.confirmar}
               />
-              {errors.confirmar && <p className="text-sm text-red-500 mt-1">{errors.confirmar}</p>}
-            </div>
-
-            <div className="flex items-start gap-3">
-              <input
-                id="acepto"
-                type="checkbox"
-                checked={form.acepto}
-                onChange={(e) => handleChange("acepto", e.target.checked)}
-                className="h-5 w-5 rounded border-gray-300 focus:ring-2 focus:ring-green-200"
-                aria-invalid={!!errors.acepto}
-              />
-              <label htmlFor="acepto" className="text-sm text-gray-700">
-                He leído y acepto los <a className="underline text-green-800" href="#">Términos y Condiciones</a> y la <a className="underline text-green-800" href="#">Política de Privacidad</a>
-              </label>
-            </div>
-            {errors.acepto && <p className="text-sm text-red-500">{errors.acepto as any}</p>}
-
-            <div>
               <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3 rounded-md bg-green-800 text-white font-medium hover:opacity-95 disabled:opacity-60"
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Ocultar contraseñas" : "Mostrar contraseñas"}
+                aria-pressed={showPassword}
+                className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {submitting ? "Creando cuenta..." : "Crear Cuenta"}
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-
-            {message && <p className="text-center text-sm text-green-700">{message}</p>}
-
-            <p className="text-center text-sm text-gray-700">
-              ¿Ya tienes una cuenta? <a href="/" className="font-semibold text-green-900 underline">Inicia Sesión</a>
-            </p>
           </div>
-        </form>
+
+          <div>
+            <label htmlFor="confirmar" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+              Confirmar contraseña
+            </label>
+            <div className="relative">
+              <Lock
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
+              />
+              <Input
+                id="confirmar"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                value={form.confirmar}
+                onChange={(e) => setField("confirmar", e.target.value)}
+                placeholder="Repite la clave"
+                aria-invalid={!!errors.confirmar}
+                className={`h-12 rounded-xl border-input bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+                  errors.confirmar ? "border-destructive" : ""
+                }`}
+              />
+            </div>
+          </div>
+        </div>
+
+        {(errors.password || errors.confirmar) && (
+          <p className="text-[13px] font-medium text-destructive">{errors.password || errors.confirmar}</p>
+        )}
+
+        {form.password.length > 0 && !errors.password && (
+          <div className="flex items-center gap-3">
+            <div className="flex flex-1 gap-1.5" aria-hidden="true">
+              {[0, 1, 2].map((index) => (
+                <span
+                  key={index}
+                  className={`h-1.5 flex-1 rounded-full transition-colors ${
+                    strength > index ? strengthInfo.color : "bg-muted"
+                  }`}
+                />
+              ))}
+            </div>
+            <span className={`text-[11px] font-semibold ${strengthInfo.text}`}>{strengthInfo.label}</span>
+          </div>
+        )}
+
+        <div>
+          <label htmlFor="acepto" className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-relaxed text-muted-foreground">
+            <input
+              id="acepto"
+              type="checkbox"
+              checked={form.acepto}
+              onChange={(e) => setField("acepto", e.target.checked)}
+              aria-invalid={!!errors.acepto}
+              className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded border-input accent-primary"
+            />
+            <span>
+              Acepto los{" "}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  toast.info("Documento de demostración", {
+                    description: "Los términos son ilustrativos en esta demo.",
+                  });
+                }}
+                className="font-semibold text-primary underline underline-offset-2"
+              >
+                términos y condiciones
+              </button>{" "}
+              y la política de privacidad de AgroControl.
+            </span>
+          </label>
+          {errors.acepto && <p className="mt-1.5 text-[13px] font-medium text-destructive">{errors.acepto}</p>}
+        </div>
+
+        <Button
+          type="submit"
+          disabled={submitting}
+          className="group mt-1 h-12 w-full rounded-xl text-[15px] font-semibold shadow-glow transition active:scale-[0.99]"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-[18px] w-[18px] animate-spin" />
+              Creando tu cuenta…
+            </>
+          ) : (
+            <>
+              Crear mi cuenta
+              <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-0.5" />
+            </>
+          )}
+        </Button>
+      </form>
+
+      <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-primary/10 bg-primary/[0.045] px-4 py-3">
+        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-foreground">Modo demo:</span> no se envían datos reales;
+          tu cuenta se guarda solo en este navegador.
+        </p>
       </div>
-    </div>
+
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        ¿Ya tienes una cuenta?{" "}
+        <Link
+          to="/"
+          className="rounded font-semibold text-primary underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          Inicia sesión
+        </Link>
+      </p>
+    </AuthShell>
   );
 }
