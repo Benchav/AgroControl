@@ -137,20 +137,24 @@ export default function Recomendaciones() {
   return (
     <div className="space-y-6 lg:space-y-7">
       <PageHeader
+        index="05"
         eyebrow="Conocimiento"
         title="Recomendaciones de siembra"
         description="Combinaciones pensadas para aprovechar mejor el espacio y asociar cultivos que se benefician entre sí."
       />
 
       <Reveal>
-        <Card className="rounded-2xl border-border/70 shadow-card">
+        <Card className="rounded-2xl border-border/80 shadow-card">
           <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3.5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning">
                 <Lightbulb className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-display text-lg font-semibold tracking-tight text-foreground">
+                <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Superficie de cultivo
+                </p>
+                <p className="mt-1.5 font-display text-lg font-semibold tracking-tight text-foreground">
                   Elige el tamaño de tu espacio
                 </p>
                 <p className="mt-0.5 text-[13px] text-muted-foreground">
@@ -177,7 +181,7 @@ export default function Recomendaciones() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedSize(option.value)}
-                    className={`h-11 flex-1 rounded-lg px-5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none ${
+                    className={`h-11 flex-1 rounded-lg px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none ${
                       active
                         ? "bg-card text-primary shadow-sm"
                         : "text-muted-foreground hover:text-foreground"
@@ -193,9 +197,9 @@ export default function Recomendaciones() {
       </Reveal>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">
-          Mostrando <span className="font-semibold text-foreground">{currentRecomendaciones.length}</span>{" "}
-          combinaciones para <span className="font-semibold text-foreground">{sizeLabel}</span>
+        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Mostrando <span className="text-foreground">{currentRecomendaciones.length}</span>{" "}
+          combinaciones para <span className="text-foreground">{sizeLabel}</span>
         </p>
         <Badge
           variant="outline"
@@ -209,10 +213,10 @@ export default function Recomendaciones() {
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {currentRecomendaciones.map((rec, index) => (
           <Reveal key={`${selectedSize}-${rec.id}`} delay={index * 60}>
-            <Card className="flex h-full flex-col rounded-2xl border-border/70 shadow-card transition-shadow duration-200 hover:shadow-lift">
+            <Card className="flex h-full flex-col rounded-2xl border-border/80 shadow-card transition-shadow duration-200 hover:shadow-lift">
               <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-display text-lg font-semibold text-primary">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/[0.05] font-mono text-[10px] font-semibold text-primary">
                     {rec.id}
                   </span>
                   <CardTitle className="pt-0.5 font-display text-lg font-semibold leading-snug tracking-tight">
@@ -229,7 +233,7 @@ export default function Recomendaciones() {
 
               <CardContent className="flex flex-1 flex-col gap-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                     Plantas incluidas
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -246,14 +250,14 @@ export default function Recomendaciones() {
                 </div>
 
                 <div className="rounded-xl bg-muted/45 p-3.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                     ¿Por qué esta combinación?
                   </p>
                   <p className="mt-1 text-[13px] leading-relaxed text-foreground">{rec.razon}</p>
                 </div>
 
                 <div className="rounded-xl border border-primary/15 bg-primary/[0.045] p-3.5">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary/80">
+                  <p className="flex items-center gap-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-primary/80">
                     <Map className="h-3.5 w-3.5" />
                     Distribución sugerida
                   </p>
@@ -262,7 +266,7 @@ export default function Recomendaciones() {
 
                 <Button
                   onClick={() => usarRecomendacion(rec)}
-                  className="mt-auto h-11 w-full rounded-xl text-[13px] font-semibold"
+                  className="mt-auto h-11 w-full rounded-lg text-[13px] font-semibold"
                 >
                   Usar esta recomendación
                   <ArrowRight className="h-4 w-4" />
@@ -274,7 +278,7 @@ export default function Recomendaciones() {
       </div>
 
       <Reveal>
-        <Card className="rounded-2xl border-border/70 shadow-card">
+        <Card className="rounded-2xl border-border/80 shadow-card">
           <CardHeader>
             <CardTitle className="font-display text-xl font-semibold tracking-tight">
               Consejos para espacios pequeños
@@ -285,7 +289,7 @@ export default function Recomendaciones() {
             {consejos.map((consejo) => (
               <div
                 key={consejo.titulo}
-                className="rounded-xl border border-border/70 bg-muted/30 p-4"
+                className="rounded-lg border border-border/80 bg-muted/30 p-4"
               >
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl ${consejo.chip}`}

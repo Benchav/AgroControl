@@ -49,13 +49,13 @@ const EMPTY_FORM: RiegoForm = { largo: "", ancho: "", cultivo: "", distancia: ""
 const modelos3D = [
   {
     id: "agrocontrol-1",
-    titulo: "Modelo 3D · AgroControl 1",
+    titulo: "AgroControl 1",
     descripcion: "Recorrido interactivo de la huerta y sus módulos de cultivo.",
     url: "https://realitymax.co/b1OPJu",
   },
   {
     id: "agrocontrol-2",
-    titulo: "Modelo 3D · AgroControl 2",
+    titulo: "AgroControl 2",
     descripcion: "Vista ampliada del sistema de riego y distribución de líneas.",
     url: "https://realitymax.co/4YaU4X",
   },
@@ -212,6 +212,7 @@ export default function Riego() {
   return (
     <div className="space-y-6 lg:space-y-8">
       <PageHeader
+        index="03"
         eyebrow="Principal"
         title="Gestión de riego"
         description="Diseña tu riego por goteo y explora la huerta en 3D."
@@ -219,8 +220,9 @@ export default function Riego() {
 
       {/* Hero configurador */}
       <Reveal>
-        <Card className="brand-mesh relative overflow-hidden rounded-3xl border-0 text-white shadow-glow">
+        <Card className="corner-ticks brand-mesh relative overflow-hidden rounded-3xl border border-white/10 text-white shadow-glow">
           <div className="field-lines pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="bg-topo-light pointer-events-none absolute inset-0" aria-hidden="true" />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-lime-300/15 blur-3xl animate-drift"
@@ -238,12 +240,13 @@ export default function Riego() {
 
           <CardContent className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:p-10">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-lime-200 backdrop-blur">
+              <span className="inline-flex items-center gap-2 border-l-2 border-lime-300/70 pl-3 font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-lime-200/90">
                 <Sparkles className="h-3.5 w-3.5" />
                 Herramienta de diseño
               </span>
-              <h2 className="mt-5 max-w-xl font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-4xl">
-                Diseña el riego perfecto para tu huerta en menos de un minuto.
+              <h2 className="mt-6 max-w-xl font-display text-3xl font-semibold leading-[0.98] tracking-[-0.02em] text-balance sm:text-[2.6rem]">
+                Diseña el riego <span className="italic text-lime-300">perfecto</span> para tu huerta en
+                menos de un minuto.
               </h2>
               <p className="mt-3.5 max-w-lg text-[15px] leading-relaxed text-white/80">
                 Ingresa las medidas de tu área y la distancia entre plantas. AgroControl calcula la
@@ -252,7 +255,7 @@ export default function Riego() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Button
                   onClick={abrirConfigurador}
-                  className="h-12 rounded-xl bg-white px-5 text-[14px] font-bold text-primary shadow-lg transition hover:bg-lime-50 active:scale-[0.99]"
+                  className="h-12 rounded-lg bg-lime-300 px-5 text-[14px] font-bold text-emerald-950 shadow-signal transition hover:bg-lime-200 active:scale-[0.99]"
                 >
                   <Droplets className="h-[18px] w-[18px]" />
                   Iniciar configuración
@@ -264,17 +267,17 @@ export default function Riego() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm sm:p-5">
+            <div className="grid grid-cols-3 gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm sm:p-6">
               {[
                 { valor: "50%", label: "ahorro de agua" },
                 { valor: "2 L/h", label: "por gotero" },
                 { valor: "2×", label: "riegos al día" },
               ].map((item) => (
                 <div key={item.label} className="text-center">
-                  <div className="font-display text-2xl font-semibold text-lime-200 sm:text-[1.7rem]">
+                  <div className="font-display text-[1.8rem] font-semibold leading-none text-lime-200 sm:text-[2rem]">
                     {item.valor}
                   </div>
-                  <div className="mt-1 text-[10.5px] font-medium uppercase tracking-[0.1em] text-white/65">
+                  <div className="mt-2 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-white/55">
                     {item.label}
                   </div>
                 </div>
@@ -288,6 +291,11 @@ export default function Riego() {
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <div>
+            <div className="mb-2 flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="text-primary">01</span>
+              <span className="h-px w-5 bg-border" aria-hidden="true" />
+              Escena interactiva
+            </div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
               Visualización 3D
             </h2>
@@ -325,13 +333,16 @@ export default function Riego() {
                 </div>
                 <CardContent className="flex flex-col gap-4 p-5">
                   <div>
-                    <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                    <div className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      Modelo 3D · 0{index + 1}
+                    </div>
+                    <h3 className="mt-1.5 font-display text-lg font-semibold tracking-tight text-foreground">
                       {modelo.titulo}
                     </h3>
                     <p className="mt-1 text-[13px] text-muted-foreground">{modelo.descripcion}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <Button asChild className="h-10 rounded-xl px-4 text-[13px] font-semibold">
+                    <Button asChild className="h-10 rounded-lg px-4 text-[13px] font-semibold">
                       <a href={modelo.url} target="_blank" rel="noreferrer">
                         <ExternalLink className="h-4 w-4" />
                         Abrir en pestaña nueva
@@ -339,7 +350,7 @@ export default function Riego() {
                     </Button>
                     <Button
                       variant="outline"
-                      className="h-10 rounded-xl px-4 text-[13px] font-semibold"
+                      className="h-10 rounded-lg px-4 text-[13px] font-semibold"
                       onClick={() => {
                         const ventana = window.open(
                           modelo.url,
@@ -437,7 +448,7 @@ export default function Riego() {
             <form onSubmit={handleSubmit} noValidate>
               <div className="grid gap-4 p-6 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="largo" className="mb-1.5 block text-[13px] font-semibold">
+                  <Label htmlFor="largo"                    className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Largo del área (m)
                   </Label>
                   <Input
@@ -456,7 +467,7 @@ export default function Riego() {
                 </div>
 
                 <div>
-                  <Label htmlFor="ancho" className="mb-1.5 block text-[13px] font-semibold">
+                  <Label htmlFor="ancho"                    className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Ancho del área (m)
                   </Label>
                   <Input
@@ -475,7 +486,7 @@ export default function Riego() {
                 </div>
 
                 <div>
-                  <Label htmlFor="cultivo" className="mb-1.5 block text-[13px] font-semibold">
+                  <Label htmlFor="cultivo"                    className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Tipo de cultivo
                   </Label>
                   <Select value={formData.cultivo} onValueChange={(value) => handleChange("cultivo", value)}>
@@ -498,7 +509,7 @@ export default function Riego() {
                 </div>
 
                 <div>
-                  <Label htmlFor="distancia" className="mb-1.5 block text-[13px] font-semibold">
+                  <Label htmlFor="distancia"                    className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Distancia entre plantas (cm)
                   </Label>
                   <Input
@@ -562,7 +573,7 @@ export default function Riego() {
                 {resumen.map((item) => (
                   <div key={item.label} className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
                     <item.icon className="h-4 w-4 text-primary" />
-                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-2 font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       {item.label}
                     </p>
                     <p className="mt-0.5 font-display text-xl font-semibold text-foreground">{item.value}</p>

@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Info,
   LogOut,
+  Plus,
   ShieldAlert,
   TriangleAlert,
   User as UserIcon,
@@ -12,6 +13,8 @@ import {
 import { toast } from "sonner";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
+import { BottomNav } from "@/components/BottomNav";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -26,14 +29,14 @@ import { useSession } from "@/hooks/use-session";
 import { notificationsData } from "@/data/notification_data";
 import type { NotificationState } from "@/models/notification_model";
 
-const routeMeta: Record<string, { section: string; label: string }> = {
-  "/dashboard": { section: "Principal", label: "Dashboard" },
-  "/cultivos": { section: "Principal", label: "Control de cultivos" },
-  "/riego": { section: "Principal", label: "Gestión de riego" },
-  "/catalogo": { section: "Conocimiento", label: "Catálogo de cultivos" },
-  "/recomendaciones": { section: "Conocimiento", label: "Recomendaciones" },
-  "/comunidad": { section: "Conocimiento", label: "Comunidad" },
-  "/perfil": { section: "Cuenta", label: "Perfil" },
+const routeMeta: Record<string, { index: string; section: string; label: string }> = {
+  "/dashboard": { index: "01", section: "Principal", label: "Dashboard" },
+  "/cultivos": { index: "02", section: "Principal", label: "Control de cultivos" },
+  "/riego": { index: "03", section: "Principal", label: "Gestión de riego" },
+  "/catalogo": { index: "04", section: "Conocimiento", label: "Catálogo de cultivos" },
+  "/recomendaciones": { index: "05", section: "Conocimiento", label: "Recomendaciones" },
+  "/comunidad": { index: "06", section: "Conocimiento", label: "Comunidad" },
+  "/perfil": { index: "07", section: "Cuenta", label: "Perfil" },
 };
 
 const stateStyles: Record<NotificationState, { icon: typeof Info; chip: string; label: string }> = {
@@ -46,7 +49,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const user = useSession();
-  const current = routeMeta[pathname] ?? { section: "AgroControl", label: "Panel" };
+  const current = routeMeta[pathname] ?? { index: "00", section: "AgroControl", label: "Panel" };
   const [unread, setUnread] = useState(notificationsData.length);
 
   useEffect(() => {
@@ -64,23 +67,42 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-svh w-full bg-background">
         <AppSidebar />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b border-border/70 bg-background/80 px-3 backdrop-blur-xl sm:gap-3 sm:px-5 lg:px-8">
-            <SidebarTrigger className="h-11 w-11 shrink-0 rounded-xl border border-border/70 bg-card text-foreground shadow-sm transition hover:bg-accent [&>svg]:size-[18px]" />
-            <div className="hidden h-6 w-px bg-border sm:block" aria-hidden="true" />
-            <div className="min-w-0">
-              <div className="hidden text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground sm:block">
-                {current.section}
+          <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center gap-2 border-b border-border/70 bg-background/85 px-3 pt-[env(safe-area-inset-top)] backdrop-blur-xl sm:gap-3 sm:px-5 md:h-[68px] md:min-h-[68px] md:pt-0 lg:px-8">
+            {/* Móvil: marca compacta + título (sin hamburguesa; la navegación vive abajo) */}
+            <div className="flex min-w-0 items-center gap-2.5 md:hidden">
+              <BrandLogo showText={false} markClassName="h-8 w-8" />
+              <div className="min-w-0">
+                <div className="font-mono text-[8px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  AgroControl / {current.index}
+                </div>
+                <div className="truncate font-display text-[18px] font-semibold leading-none tracking-tight text-foreground">
+                  {current.label}
+                </div>
               </div>
-              <div className="truncate text-sm font-semibold text-foreground sm:text-[15px]">
-                {current.label}
+            </div>
+
+            {/* Escritorio: trigger + migas editoriales */}
+            <div className="hidden min-w-0 items-center gap-3 md:flex">
+              <SidebarTrigger className="h-11 w-11 shrink-0 rounded-lg border border-border/80 bg-card text-foreground shadow-sm transition hover:bg-accent [&>svg]:size-[18px]" />
+              <div className="h-7 w-px bg-border" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="text-primary">{current.index}</span>
+                  <span className="h-px w-4 bg-border" aria-hidden="true" />
+                  <span>{current.section}</span>
+                </div>
+                <div className="truncate font-display text-[19px] font-semibold leading-tight tracking-tight text-foreground">
+                  {current.label}
+                </div>
               </div>
             </div>
 
             <div className="ml-auto flex items-center gap-2">
               <Link
                 to="/cultivos?nuevo=1"
-                className={`${pathname === "/cultivos" ? "hidden" : "hidden lg:inline-flex"} h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-semibold text-primary-foreground shadow-glow transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
+                className={`${pathname === "/cultivos" ? "hidden" : "hidden lg:inline-flex"} h-11 items-center gap-2 rounded-lg bg-primary px-4 text-[13px] font-semibold text-primary-foreground shadow-glow transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
               >
+                <Plus className="h-4 w-4" />
                 Nuevo lote
               </Link>
 
@@ -89,11 +111,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     aria-label={`Notificaciones: ${unread} sin leer`}
-                    className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-border/70 bg-card text-foreground shadow-sm transition hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-border/80 bg-card text-foreground shadow-sm transition hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <Bell className="h-[18px] w-[18px]" />
                     {unread > 0 && (
-                      <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-background bg-warning px-1 text-[10px] font-bold leading-none text-warning-foreground">
+                      <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-background bg-clay px-1 font-mono text-[9px] font-bold leading-none text-clay-foreground">
                         {unread}
                       </span>
                     )}
@@ -101,12 +123,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
-                  className="w-[340px] max-w-[calc(100vw-1.5rem)] rounded-2xl border-border/70 p-0 shadow-lg"
+                  className="w-[340px] max-w-[calc(100vw-1.5rem)] rounded-2xl border-border/80 p-0 shadow-lg"
                 >
                   <div className="flex items-center justify-between px-4 py-3">
                     <div>
-                      <p className="text-sm font-semibold text-foreground">Notificaciones</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="font-display text-[17px] font-semibold leading-none text-foreground">
+                        Notificaciones
+                      </p>
+                      <p className="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         {unread > 0 ? `${unread} novedades de tu huerta` : "Estás al día"}
                       </p>
                     </div>
@@ -114,7 +138,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                       <button
                         type="button"
                         onClick={() => setUnread(0)}
-                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="rounded-lg px-2.5 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         Marcar leídas
                       </button>
@@ -138,7 +162,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                             <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                               {notification.description}
                             </p>
-                            <span className="mt-1.5 inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground/80">
+                            <span className="mt-1.5 inline-block font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/80">
                               {style.label}
                             </span>
                           </div>
@@ -154,10 +178,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     aria-label="Menú de usuario"
-                    className="flex h-11 items-center gap-2 rounded-xl border border-border/70 bg-card p-1 pr-1.5 shadow-sm transition hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:pr-2.5"
+                    className="flex h-11 items-center gap-2 rounded-xl border border-border/80 bg-card p-1 pr-1.5 shadow-sm transition hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:pr-2.5"
                   >
-                    <Avatar className="h-8 w-8">
-                      <AvatarFallback className="bg-lime-300 text-[11px] font-bold text-emerald-950">
+                    <Avatar className="h-8 w-8 rounded-lg">
+                      <AvatarFallback className="rounded-lg bg-lime-300 text-[11px] font-bold text-emerald-950">
                         {initialsFromName(user.name)}
                       </AvatarFallback>
                     </Avatar>
@@ -167,10 +191,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     <ChevronDown className="hidden h-4 w-4 text-muted-foreground sm:block" />
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-60 rounded-2xl border-border/70 shadow-lg">
+                <DropdownMenuContent align="end" className="w-60 rounded-2xl border-border/80 shadow-lg">
                   <DropdownMenuLabel className="font-normal">
                     <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
-                    <p className="truncate text-xs font-normal text-muted-foreground">{user.email}</p>
+                    <p className="truncate font-mono text-[9px] uppercase tracking-[0.04em] text-muted-foreground">
+                      {user.email}
+                    </p>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
@@ -193,12 +219,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </header>
 
           <main className="flex-1">
-            <div className="mx-auto w-full max-w-[1320px] px-4 pb-14 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+            <div className="mx-auto w-full max-w-[1320px] px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 sm:pt-6 md:pb-14 lg:px-8 lg:pt-8">
               {children}
             </div>
           </main>
         </div>
       </div>
+      <BottomNav />
     </SidebarProvider>
   );
 }

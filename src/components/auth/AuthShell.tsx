@@ -1,20 +1,19 @@
 import type { ReactNode } from "react";
-import { Droplets, LineChart, Sprout } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 
 const features = [
   {
-    icon: Sprout,
+    n: "01",
     title: "Monitoreo de lotes",
     description: "Estado y avance de cada cultivo en un vistazo.",
   },
   {
-    icon: Droplets,
+    n: "02",
     title: "Riego inteligente",
     description: "Materiales y caudal calculados para riego por goteo.",
   },
   {
-    icon: LineChart,
+    n: "03",
     title: "Decisiones con datos",
     description: "Producción, alertas y recomendaciones de siembra.",
   },
@@ -27,57 +26,49 @@ const stats = [
 ];
 
 export function AuthShell({ children }: { children: ReactNode }) {
+  const year = new Date().getFullYear();
+
   return (
-    <div className="grid min-h-svh bg-background lg:grid-cols-[1.05fr_1fr]">
+    <div className="grid min-h-svh bg-background lg:grid-cols-[1.08fr_1fr]">
       {/* Panel de marca (escritorio) */}
       <aside className="brand-mesh relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
+        <div className="bg-topo-light pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="field-lines pointer-events-none absolute inset-0" aria-hidden="true" />
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 600 600"
-          className="pointer-events-none absolute -bottom-24 -right-24 h-[540px] w-[540px] text-lime-200/20"
-          fill="none"
-        >
-          <circle cx="300" cy="300" r="260" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="300" cy="300" r="200" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="300" cy="300" r="140" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="300" cy="300" r="80" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M40 420C140 360 220 380 300 300s160-120 260-160" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M20 480C140 420 240 440 320 350s150-130 260-170" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-lime-300/20 blur-3xl animate-drift"
+          className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-lime-300/15 blur-3xl animate-drift"
         />
 
-        <div className="relative">
+        <div className="relative flex items-center justify-between">
           <BrandLogo tone="light" subtitle markClassName="h-11 w-11" />
+          <span className="rounded-md border border-white/15 px-2 py-1 font-mono text-[8.5px] font-semibold uppercase tracking-[0.18em] text-white/55">
+            Sistema de campo · v2
+          </span>
         </div>
 
-        <div className="relative max-w-xl py-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-lime-200 backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-lime-300 animate-pulse-soft" />
+        <div className="relative max-w-xl py-12">
+          <span className="inline-flex items-center gap-2 border-l-2 border-lime-300/70 pl-3 font-mono text-[9.5px] font-semibold uppercase tracking-[0.22em] text-lime-200/90">
             Demo interactiva · AgroTech
           </span>
-          <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-balance xl:text-5xl">
+          <h2 className="mt-7 font-display text-[2.75rem] font-semibold leading-[0.95] tracking-[-0.02em] text-balance xl:text-[3.4rem]">
             Cultiva con datos.
             <br />
-            <span className="text-lime-300">Decide con precisión.</span>
+            <span className="italic text-lime-300">Decide con precisión.</span>
           </h2>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/80">
+          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/75">
             AgroControl reúne el estado de tus cultivos, el diseño de riego y recomendaciones
             prácticas para que cada decisión en la huerta cuente.
           </p>
 
-          <ul className="mt-9 space-y-4">
+          <ul className="mt-10 max-w-md border-t border-white/10">
             {features.map((feature) => (
-              <li key={feature.title} className="flex items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10 backdrop-blur">
-                  <feature.icon className="h-[18px] w-[18px] text-lime-300" />
+              <li key={feature.n} className="flex gap-5 border-b border-white/10 py-4">
+                <span className="pt-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-lime-300/80">
+                  {feature.n}
                 </span>
                 <span>
                   <span className="block text-sm font-semibold text-white">{feature.title}</span>
-                  <span className="mt-0.5 block text-[13px] text-white/75">{feature.description}</span>
+                  <span className="mt-0.5 block text-[13px] text-white/70">{feature.description}</span>
                 </span>
               </li>
             ))}
@@ -85,34 +76,42 @@ export function AuthShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className="relative">
-          <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+          <div className="grid grid-cols-3 gap-6 border-t border-white/10 pt-6">
             {stats.map((stat) => (
               <div key={stat.label}>
-                <div className="font-display text-2xl font-semibold text-white">{stat.value}</div>
-                <div className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-white/70">
+                <div className="font-display text-3xl font-semibold leading-none text-white">{stat.value}</div>
+                <div className="mt-2 font-mono text-[8.5px] font-semibold uppercase tracking-[0.18em] text-white/55">
                   {stat.label}
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-[11px] text-white/55">
-            Datos de demostración · AgroControl © {new Date().getFullYear()}
+          <p className="mt-5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-white/40">
+            © {year} AgroControl · Datos de demostración
           </p>
         </div>
       </aside>
 
       {/* Formulario */}
-      <main className="relative flex min-h-svh flex-col justify-center px-5 pb-16 pt-10 sm:px-10 lg:px-12 xl:px-20">
+      <main className="relative flex min-h-svh flex-col justify-center overflow-hidden px-5 pb-16 pt-10 sm:px-10 lg:px-12 xl:px-20">
+        <div className="bg-topo-dark pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_0%,hsl(95_55%_70%_/_0.16),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_88%_0%,hsl(88_62%_66%_/_0.14),transparent_60%)]"
         />
-        <div className="relative mx-auto w-full max-w-[430px] animate-fade-up">
+        <div className="relative mx-auto w-full max-w-[440px] animate-fade-up">
           <div className="mb-8 flex items-center justify-between lg:hidden">
             <BrandLogo />
-            <span className="rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+            <span className="rounded-md border border-primary/20 bg-primary/[0.05] px-2.5 py-1 font-mono text-[8.5px] font-semibold uppercase tracking-[0.16em] text-primary">
               Demo
             </span>
+          </div>
+          <div className="mb-8 hidden items-center justify-between font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-muted-foreground lg:flex">
+            <span className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              AgroControl / Portal
+            </span>
+            <span>ES · {year}</span>
           </div>
           {children}
         </div>
