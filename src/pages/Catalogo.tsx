@@ -90,6 +90,7 @@ export default function Catalogo() {
   return (
     <div className="space-y-6 lg:space-y-7">
       <PageHeader
+        index="04"
         eyebrow="Conocimiento"
         title="Catálogo de cultivos"
         description="Explora los cultivos de tu huerta, su estado y las notas de manejo de cada uno."
@@ -109,17 +110,17 @@ export default function Catalogo() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por cultivo, beneficio o uso…"
-            className="h-11 rounded-xl border-border/80 bg-card pl-10 text-sm shadow-none"
+            className="h-11 rounded-lg border-border/80 bg-card pl-10 text-sm shadow-none"
           />
         </div>
         <Select value={estadoFilter} onValueChange={(value) => setEstadoFilter(value as typeof estadoFilter)}>
           <SelectTrigger
             aria-label="Filtrar por estado"
-            className="h-11 w-full rounded-xl border-border/80 bg-card text-sm lg:w-[210px]"
+            className="h-11 w-full rounded-lg border-border/80 bg-card text-sm lg:w-[210px]"
           >
             <SelectValue placeholder="Todos los estados" />
           </SelectTrigger>
-          <SelectContent className="rounded-xl">
+          <SelectContent className="rounded-lg">
             {filtrosEstado.map((filtro) => (
               <SelectItem key={filtro.value} value={filtro.value} className="rounded-lg">
                 {filtro.label}
@@ -145,7 +146,7 @@ export default function Catalogo() {
             </p>
             <Button
               variant="outline"
-              className="mt-5 h-11 rounded-xl"
+              className="mt-5 h-11 rounded-lg"
               onClick={() => {
                 setSearch("");
                 setEstadoFilter("todos");
@@ -169,7 +170,7 @@ export default function Catalogo() {
                     setSelectedPlanta(planta);
                   }
                 }}
-                className="group flex h-full cursor-pointer flex-col rounded-2xl border-border/70 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="group flex h-full cursor-pointer flex-col rounded-2xl border-border/80 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <CardContent className="flex h-full flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
@@ -189,7 +190,12 @@ export default function Catalogo() {
                   </div>
 
                   <div className="mt-4">
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
+                    <div className="flex items-center gap-2 font-mono text-[8px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      <span className="text-primary">{planta.id}</span>
+                      <span className="h-px w-4 bg-border" aria-hidden="true" />
+                      Ficha
+                    </div>
+                    <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-foreground">
                       {planta.nombre}
                     </h3>
                     <p className="mt-0.5 text-[13px] font-medium text-muted-foreground">{planta.planta}</p>
@@ -203,13 +209,13 @@ export default function Catalogo() {
 
                   <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-border/70 pt-4">
                     <div>
-                      <dt className="text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         Días
                       </dt>
                       <dd className="mt-0.5 text-[13px] font-semibold text-foreground">{planta.diasTranscurridos}</dd>
                     </div>
                     <div>
-                      <dt className="text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         Área
                       </dt>
                       <dd className="mt-0.5 text-[13px] font-semibold text-foreground">
@@ -217,14 +223,14 @@ export default function Catalogo() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         Plantas
                       </dt>
                       <dd className="mt-0.5 text-[13px] font-semibold text-foreground">{planta.plantas}</dd>
                     </div>
                   </dl>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-border/70 pt-3.5 text-[13px] font-semibold text-primary">
+                  <div className="mt-5 flex items-center justify-between border-t border-border/70 pt-3.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-primary">
                     Ver ficha completa
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </div>
@@ -236,7 +242,7 @@ export default function Catalogo() {
       )}
 
       <Dialog open={!!selectedPlanta} onOpenChange={(open) => !open && setSelectedPlanta(null)}>
-        <DialogContent className="max-h-[92svh] w-[calc(100vw-1.5rem)] gap-0 overflow-y-auto rounded-2xl border-border/70 p-0 scrollbar-slim sm:max-w-[580px] sm:w-full">
+        <DialogContent className="max-h-[92svh] w-[calc(100vw-1.5rem)] gap-0 overflow-y-auto rounded-2xl border-border/80 p-0 scrollbar-slim sm:max-w-[580px] sm:w-full">
           {selectedPlanta && (
             <>
               <DialogHeader className="border-b border-border/70 p-6 pb-5 text-left">
@@ -269,7 +275,7 @@ export default function Catalogo() {
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
                     <Calendar className="h-4 w-4 text-primary" />
-                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-2 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Días en huerta
                     </p>
                     <p className="mt-0.5 font-display text-xl font-semibold text-foreground">
@@ -278,7 +284,7 @@ export default function Catalogo() {
                   </div>
                   <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
                     <MapPin className="h-4 w-4 text-primary" />
-                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-2 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Área
                     </p>
                     <p className="mt-0.5 font-display text-lg font-semibold text-foreground">
@@ -287,7 +293,7 @@ export default function Catalogo() {
                   </div>
                   <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
                     <Sprout className="h-4 w-4 text-primary" />
-                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-2 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Plantas
                     </p>
                     <p className="mt-0.5 font-display text-xl font-semibold text-foreground">
@@ -296,7 +302,7 @@ export default function Catalogo() {
                   </div>
                   <div className="rounded-xl border border-border/70 bg-muted/35 p-3.5">
                     <Leaf className="h-4 w-4 text-primary" />
-                    <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-2 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Siembra
                     </p>
                     <p className="mt-1 text-[13px] font-semibold text-foreground">
@@ -306,7 +312,7 @@ export default function Catalogo() {
                 </div>
 
                 <div>
-                  <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <h4 className="flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     <Leaf className="h-4 w-4 text-primary" />
                     Notas de cultivo
                   </h4>
@@ -338,12 +344,12 @@ export default function Catalogo() {
                 <div className="flex flex-col-reverse gap-2 border-t border-border/70 pt-4 sm:flex-row sm:justify-end">
                   <Button
                     variant="outline"
-                    className="h-11 rounded-xl px-4 text-[13px] font-semibold"
+                    className="h-11 rounded-lg px-4 text-[13px] font-semibold"
                     onClick={() => setSelectedPlanta(null)}
                   >
                     Cerrar
                   </Button>
-                  <Button asChild className="h-11 rounded-xl px-5 text-[13px] font-semibold">
+                  <Button asChild className="h-11 rounded-lg px-5 text-[13px] font-semibold">
                     <Link to="/cultivos" onClick={() => setSelectedPlanta(null)}>
                       <Sprout className="h-4 w-4" />
                       Ir a control de cultivos

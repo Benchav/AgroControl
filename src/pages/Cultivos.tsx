@@ -301,6 +301,7 @@ export default function Cultivos() {
   return (
     <div className="space-y-6 lg:space-y-7">
       <PageHeader
+        index="02"
         eyebrow="Principal"
         title="Control de cultivos"
         description="Organiza tus lotes, revisa su avance y mantén al día cada siembra."
@@ -320,20 +321,29 @@ export default function Cultivos() {
           <Reveal key={item.label} delay={index * 60}>
             <Card
               className={cn(
-                "h-full rounded-2xl border-border/70 shadow-card",
+                "h-full rounded-2xl border-border/80 shadow-card",
                 item.label === "Lotes en alerta" && stats.alertas > 0 && "border-warning/25 bg-warning/[0.04]",
               )}
             >
               <CardContent className="flex items-center justify-between gap-3 p-5">
                 <div className="min-w-0">
-                  <p className="text-[12px] font-medium text-muted-foreground">{item.label}</p>
-                  <p className="mt-1 font-display text-[1.8rem] font-semibold leading-none tracking-tight text-foreground">
+                  <p className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 font-display text-[2.05rem] font-semibold leading-none tracking-tight text-foreground">
                     <AnimatedNumber value={item.value} duration={900} />
                   </p>
-                  <p className="mt-1.5 truncate text-[11px] text-muted-foreground">{item.hint}</p>
+                  <p className="mt-2 truncate font-mono text-[8px] uppercase tracking-[0.04em] text-muted-foreground/80">
+                    {item.hint}
+                  </p>
                 </div>
-                <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", item.chip)}>
-                  <item.icon className="h-[19px] w-[19px]" />
+                <span
+                  className={cn(
+                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/70",
+                    item.chip,
+                  )}
+                >
+                  <item.icon className="h-[18px] w-[18px]" />
                 </span>
               </CardContent>
             </Card>
@@ -355,13 +365,13 @@ export default function Cultivos() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por nombre, cultivo o zona…"
-            className="h-11 rounded-xl border-border/80 bg-card pl-10 text-sm shadow-none"
+            className="h-11 rounded-lg border-border/80 bg-card pl-10 text-sm shadow-none"
           />
         </div>
         <Select value={estadoFilter} onValueChange={(value) => setEstadoFilter(value as typeof estadoFilter)}>
           <SelectTrigger
             aria-label="Filtrar por estado"
-            className="h-11 w-full rounded-xl border-border/80 bg-card text-sm lg:w-[210px]"
+            className="h-11 w-full rounded-lg border-border/80 bg-card text-sm lg:w-[210px]"
           >
             <SelectValue placeholder="Todos los estados" />
           </SelectTrigger>
@@ -425,7 +435,9 @@ export default function Cultivos() {
                       </span>
                       <div className="min-w-0">
                         <h3 className="truncate text-[15px] font-semibold text-foreground">{lote.nombre}</h3>
-                        <p className="mt-0.5 text-xs font-medium text-muted-foreground">{lote.id}</p>
+                        <p className="mt-1 font-mono text-[8.5px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                          {lote.id}
+                        </p>
                       </div>
                     </div>
                     <Badge
@@ -442,14 +454,14 @@ export default function Cultivos() {
 
                   <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4">
                     <div>
-                      <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <dt className="flex items-center gap-1.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         <Leaf className="h-3.5 w-3.5" />
                         Cultivo
                       </dt>
                       <dd className="mt-1 truncate text-[13px] font-semibold text-foreground">{lote.planta}</dd>
                     </div>
                     <div>
-                      <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <dt className="flex items-center gap-1.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         <Calendar className="h-3.5 w-3.5" />
                         Días
                       </dt>
@@ -458,7 +470,7 @@ export default function Cultivos() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <dt className="flex items-center gap-1.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         <MapPin className="h-3.5 w-3.5" />
                         Ubicación
                       </dt>
@@ -467,7 +479,7 @@ export default function Cultivos() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <dt className="flex items-center gap-1.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         <Sprout className="h-3.5 w-3.5" />
                         Plantas
                       </dt>
@@ -480,7 +492,7 @@ export default function Cultivos() {
                       <Calendar className="h-3.5 w-3.5" />
                       Sembrado el {formatFecha(lote.fechaSiembra)}
                     </span>
-                    <span className="flex items-center gap-1 font-semibold text-primary transition group-hover:gap-1.5">
+                    <span className="flex items-center gap-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-primary transition group-hover:gap-1.5">
                       <Pencil className="h-3.5 w-3.5" />
                       Editar
                     </span>
@@ -493,7 +505,7 @@ export default function Cultivos() {
       )}
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className="max-h-[92svh] gap-0 overflow-y-auto rounded-2xl border-border/70 p-0 scrollbar-slim sm:max-w-[560px]">
+        <DialogContent className="max-h-[92svh] w-[calc(100vw-1.5rem)] gap-0 overflow-y-auto rounded-2xl border-border/80 p-0 scrollbar-slim sm:w-full sm:max-w-[560px]">
           <DialogHeader className="border-b border-border/70 p-6 pb-5 text-left">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -515,7 +527,7 @@ export default function Cultivos() {
           <div className="space-y-4 p-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <Label htmlFor="nombre" className="mb-1.5 block text-[13px] font-semibold">
+                <Label htmlFor="nombre"                  className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Nombre del lote
                 </Label>
                 <Input
@@ -530,7 +542,7 @@ export default function Cultivos() {
               </div>
 
               <div>
-                <Label htmlFor="planta" className="mb-1.5 block text-[13px] font-semibold">
+                <Label htmlFor="planta"                  className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Tipo de cultivo
                 </Label>
                 <Select value={formData.planta} onValueChange={(value) => handleChange("planta", value)}>
@@ -555,7 +567,7 @@ export default function Cultivos() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <Label htmlFor="fecha" className="mb-1.5 block text-[13px] font-semibold">
+                <Label htmlFor="fecha"                  className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Fecha de siembra
                 </Label>
                 <Input
@@ -572,7 +584,7 @@ export default function Cultivos() {
               </div>
 
               <div>
-                <Label htmlFor="ubicacion" className="mb-1.5 block text-[13px] font-semibold">
+                <Label htmlFor="ubicacion"                  className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Área de siembra
                 </Label>
                 <Select value={formData.ubicacion} onValueChange={(value) => handleChange("ubicacion", value)}>
@@ -602,7 +614,7 @@ export default function Cultivos() {
             </div>
 
             <div className="sm:max-w-[240px]">
-              <Label htmlFor="plantas" className="mb-1.5 block text-[13px] font-semibold">
+              <Label htmlFor="plantas"                  className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 N.º de plantas
               </Label>
               <Input

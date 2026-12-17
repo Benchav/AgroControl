@@ -84,6 +84,7 @@ export default function Comunidad() {
   return (
     <div className="space-y-6 lg:space-y-7">
       <PageHeader
+        index="06"
         eyebrow="Conocimiento"
         title="Comunidad"
         description="Comparte experiencias, resuelve dudas y aprende con otros hortelanos."
@@ -91,7 +92,7 @@ export default function Comunidad() {
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
         <Reveal className="min-w-0">
-          <Card className="flex h-[600px] flex-col overflow-hidden rounded-2xl border-border/70 shadow-card sm:h-[640px]">
+          <Card className="flex h-[600px] flex-col overflow-hidden rounded-2xl border-border/80 shadow-card sm:h-[640px]">
             <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0 border-b border-border/70 p-4 sm:p-5">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -101,13 +102,13 @@ export default function Comunidad() {
                   <CardTitle className="truncate font-display text-lg font-semibold tracking-tight">
                     Chat general
                   </CardTitle>
-                  <CardDescription className="mt-0.5 flex items-center gap-1.5 text-xs">
+                  <CardDescription className="mt-0.5 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.1em]">
                     <Users className="h-3.5 w-3.5" />
                     256 miembros · comunidad de huertos
                   </CardDescription>
                 </div>
               </div>
-              <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-success/20 bg-success/[0.07] px-3 py-1.5 text-[11px] font-semibold text-success sm:inline-flex">
+              <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-success/20 bg-success/[0.07] px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-success sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse-soft" />
                 12 en línea
               </span>
@@ -127,7 +128,7 @@ export default function Comunidad() {
                   <Avatar className="mt-0.5 h-9 w-9 shrink-0">
                     <AvatarFallback
                       className={cn(
-                        "text-[11px] font-bold",
+                        "font-mono text-[10px] font-bold",
                         msg.isOwn
                           ? "bg-primary text-primary-foreground"
                           : toneFor(msg.user),
@@ -139,7 +140,7 @@ export default function Comunidad() {
                   <div className={cn("flex min-w-0 max-w-[82%] flex-col sm:max-w-[72%]", msg.isOwn && "items-end")}>
                     <div className="mb-1 flex items-baseline gap-2">
                       <span className="text-xs font-semibold text-foreground">{msg.user}</span>
-                      <span className="text-[11px] text-muted-foreground">{msg.time}</span>
+                      <span className="font-mono text-[9px] uppercase tracking-[0.06em] text-muted-foreground">{msg.time}</span>
                     </div>
                     <div
                       className={cn(
@@ -167,13 +168,13 @@ export default function Comunidad() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Escribe tu mensaje en la comunidad…"
                   autoComplete="off"
-                  className="h-11 min-w-0 flex-1 rounded-xl border-border/80 bg-muted/30 text-sm shadow-none"
+                  className="h-11 min-w-0 flex-1 rounded-lg border-border/80 bg-muted/30 text-sm shadow-none"
                 />
                 <Button
                   type="submit"
                   disabled={!message.trim()}
                   aria-label="Enviar mensaje"
-                  className="h-11 shrink-0 rounded-xl px-3.5 text-[13px] font-semibold sm:px-4"
+                  className="h-11 shrink-0 rounded-lg px-3.5 text-[13px] font-semibold sm:px-4"
                 >
                   <Send className="h-4 w-4" />
                   <span className="hidden sm:inline">Enviar</span>
@@ -185,7 +186,7 @@ export default function Comunidad() {
 
         <div className="min-w-0 space-y-5">
           <Reveal delay={80} className="min-w-0">
-            <Card className="rounded-2xl border-border/70 shadow-card">
+            <Card className="rounded-2xl border-border/80 shadow-card">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-water/10 text-water">
@@ -205,7 +206,7 @@ export default function Comunidad() {
                         description: `“${tema.titulo}” tendría su propio hilo en la versión completa.`,
                       })
                     }
-                    className="flex w-full items-center gap-3 rounded-xl border border-border/70 bg-card p-3 text-left transition hover:border-primary/25 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex w-full items-center gap-3 rounded-lg border border-border/80 bg-card p-3 text-left transition hover:border-primary/25 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                       <Hash className="h-4 w-4" />
@@ -231,7 +232,7 @@ export default function Comunidad() {
           </Reveal>
 
           <Reveal delay={140} className="min-w-0">
-            <Card className="rounded-2xl border-border/70 shadow-card">
+            <Card className="rounded-2xl border-border/80 shadow-card">
               <CardHeader>
                 <CardTitle className="font-display text-lg font-semibold tracking-tight">
                   Normas de la comunidad

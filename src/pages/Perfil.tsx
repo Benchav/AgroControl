@@ -157,6 +157,7 @@ export default function Perfil() {
   return (
     <div className="space-y-6 lg:space-y-7">
       <PageHeader
+        index="07"
         eyebrow="Cuenta"
         title="Mi perfil"
         description="Gestiona tu información personal, tus notificaciones y la seguridad de tu cuenta."
@@ -164,9 +165,10 @@ export default function Perfil() {
 
       {/* Cabecera de perfil */}
       <Reveal>
-        <Card className="overflow-hidden rounded-3xl border-border/70 shadow-card">
+        <Card className="overflow-hidden rounded-3xl border-border/80 shadow-card">
           <div className="brand-mesh relative h-28 sm:h-32">
             <div className="field-lines pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="bg-topo-light pointer-events-none absolute inset-0" aria-hidden="true" />
             <svg
               aria-hidden="true"
               viewBox="0 0 300 300"
@@ -213,7 +215,7 @@ export default function Perfil() {
                       Cuenta demo
                     </Badge>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
                     <span className="flex items-center gap-1.5">
                       <Mail className="h-3.5 w-3.5" />
                       {user.email}
@@ -226,18 +228,18 @@ export default function Perfil() {
                 </div>
               </div>
 
-              <div className="flex gap-2 pb-1">
-                <div className="rounded-xl border border-border/70 bg-muted/35 px-3.5 py-2 text-center">
+              <div className="flex w-full gap-2 pb-1 sm:w-auto">
+                <div className="flex-1 rounded-lg border border-border/70 bg-muted/35 px-3.5 py-2 text-center sm:flex-none">
                   <p className="font-display text-lg font-semibold leading-none text-foreground">
                     {plantsData.length}
                   </p>
-                  <p className="mt-1 text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="mt-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                     Lotes
                   </p>
                 </div>
-                <div className="rounded-xl border border-border/70 bg-muted/35 px-3.5 py-2 text-center">
+                <div className="flex-1 rounded-lg border border-border/70 bg-muted/35 px-3.5 py-2 text-center sm:flex-none">
                   <p className="font-display text-lg font-semibold leading-none text-foreground">89</p>
-                  <p className="mt-1 text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <p className="mt-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                     Días
                   </p>
                 </div>
@@ -250,7 +252,7 @@ export default function Perfil() {
       <div className="grid gap-5 lg:grid-cols-3">
         {/* Información personal */}
         <Reveal>
-          <Card className="h-full rounded-2xl border-border/70 shadow-card">
+          <Card className="h-full rounded-2xl border-border/80 shadow-card">
             <CardHeader>
               <CardTitle className="font-display text-xl font-semibold tracking-tight">
                 Información personal
@@ -260,7 +262,7 @@ export default function Perfil() {
             <CardContent>
               <form onSubmit={handleSaveProfile} noValidate className="space-y-4">
                 <div>
-                  <Label htmlFor="perfil-nombre" className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold">
+                  <Label htmlFor="perfil-nombre" className="mb-1.5 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <User className="h-3.5 w-3.5 text-muted-foreground" />
                     Nombre completo
                   </Label>
@@ -270,15 +272,17 @@ export default function Perfil() {
                     value={form.nombre}
                     onChange={(e) => setProfileField("nombre", e.target.value)}
                     aria-invalid={!!formErrors.nombre}
-                    className={cn("h-11 rounded-xl", formErrors.nombre && "border-destructive")}
+                    className={cn("h-11 rounded-lg", formErrors.nombre && "border-destructive")}
                   />
                   {formErrors.nombre && (
-                    <p className="mt-1.5 text-xs font-medium text-destructive">{formErrors.nombre}</p>
+                    <p className="mt-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-destructive">
+                      {formErrors.nombre}
+                    </p>
                   )}
                 </div>
 
                 <div>
-                  <Label htmlFor="perfil-correo" className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold">
+                  <Label htmlFor="perfil-correo" className="mb-1.5 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <Mail className="h-3.5 w-3.5 text-muted-foreground" />
                     Correo electrónico
                   </Label>
@@ -290,7 +294,7 @@ export default function Perfil() {
                     value={form.correo}
                     onChange={(e) => setProfileField("correo", e.target.value)}
                     aria-invalid={!!formErrors.correo}
-                    className={cn("h-11 rounded-xl", formErrors.correo && "border-destructive")}
+                    className={cn("h-11 rounded-lg", formErrors.correo && "border-destructive")}
                   />
                   {formErrors.correo && (
                     <p className="mt-1.5 text-xs font-medium text-destructive">{formErrors.correo}</p>
@@ -298,7 +302,7 @@ export default function Perfil() {
                 </div>
 
                 <div>
-                  <Label htmlFor="perfil-ubicacion" className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold">
+                  <Label htmlFor="perfil-ubicacion" className="mb-1.5 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
                     Ubicación
                   </Label>
@@ -308,7 +312,7 @@ export default function Perfil() {
                     value={form.ubicacion}
                     onChange={(e) => setProfileField("ubicacion", e.target.value)}
                     aria-invalid={!!formErrors.ubicacion}
-                    className={cn("h-11 rounded-xl", formErrors.ubicacion && "border-destructive")}
+                    className={cn("h-11 rounded-lg", formErrors.ubicacion && "border-destructive")}
                   />
                   {formErrors.ubicacion && (
                     <p className="mt-1.5 text-xs font-medium text-destructive">{formErrors.ubicacion}</p>
@@ -319,7 +323,7 @@ export default function Perfil() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-11 rounded-xl px-4 text-[13px] font-semibold"
+                    className="h-11 rounded-lg px-4 text-[13px] font-semibold"
                     onClick={() => {
                       setForm({ nombre: user.name, correo: user.email, ubicacion: user.location });
                       setFormErrors({});
@@ -330,7 +334,7 @@ export default function Perfil() {
                   <Button
                     type="submit"
                     disabled={savingProfile}
-                    className="h-11 rounded-xl px-5 text-[13px] font-semibold"
+                    className="h-11 rounded-lg px-5 text-[13px] font-semibold"
                   >
                     {savingProfile && <Loader2 className="h-4 w-4 animate-spin" />}
                     Guardar cambios
@@ -343,7 +347,7 @@ export default function Perfil() {
 
         {/* Notificaciones */}
         <Reveal delay={80} className="lg:col-span-2">
-          <Card className="h-full rounded-2xl border-border/70 shadow-card">
+          <Card className="h-full rounded-2xl border-border/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -394,7 +398,7 @@ export default function Perfil() {
       <div className="grid gap-5 lg:grid-cols-3">
         {/* Seguridad */}
         <Reveal className="lg:col-span-2">
-          <Card className="h-full rounded-2xl border-border/70 shadow-card">
+          <Card className="h-full rounded-2xl border-border/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-water/10 text-water">
@@ -408,7 +412,7 @@ export default function Perfil() {
               <form onSubmit={handleChangePassword} noValidate className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <Label htmlFor="pass-actual" className="mb-1.5 block text-[13px] font-semibold">
+                    <Label htmlFor="pass-actual" className="mb-1.5 block font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Contraseña actual
                     </Label>
                     <Input
@@ -419,14 +423,14 @@ export default function Perfil() {
                       value={pass.actual}
                       onChange={(e) => setPassField("actual", e.target.value)}
                       aria-invalid={!!passErrors.actual}
-                      className={cn("h-11 rounded-xl", passErrors.actual && "border-destructive")}
+                      className={cn("h-11 rounded-lg", passErrors.actual && "border-destructive")}
                     />
                     {passErrors.actual && (
                       <p className="mt-1.5 text-xs font-medium text-destructive">{passErrors.actual}</p>
                     )}
                   </div>
                   <div>
-                    <Label htmlFor="pass-nueva" className="mb-1.5 block text-[13px] font-semibold">
+                    <Label htmlFor="pass-nueva" className="mb-1.5 block font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Nueva contraseña
                     </Label>
                     <Input
@@ -437,14 +441,14 @@ export default function Perfil() {
                       value={pass.nueva}
                       onChange={(e) => setPassField("nueva", e.target.value)}
                       aria-invalid={!!passErrors.nueva}
-                      className={cn("h-11 rounded-xl", passErrors.nueva && "border-destructive")}
+                      className={cn("h-11 rounded-lg", passErrors.nueva && "border-destructive")}
                     />
                     {passErrors.nueva && (
                       <p className="mt-1.5 text-xs font-medium text-destructive">{passErrors.nueva}</p>
                     )}
                   </div>
                   <div>
-                    <Label htmlFor="pass-confirmar" className="mb-1.5 block text-[13px] font-semibold">
+                    <Label htmlFor="pass-confirmar" className="mb-1.5 block font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Confirmar nueva
                     </Label>
                     <Input
@@ -455,7 +459,7 @@ export default function Perfil() {
                       value={pass.confirmar}
                       onChange={(e) => setPassField("confirmar", e.target.value)}
                       aria-invalid={!!passErrors.confirmar}
-                      className={cn("h-11 rounded-xl", passErrors.confirmar && "border-destructive")}
+                      className={cn("h-11 rounded-lg", passErrors.confirmar && "border-destructive")}
                     />
                     {passErrors.confirmar && (
                       <p className="mt-1.5 text-xs font-medium text-destructive">{passErrors.confirmar}</p>
@@ -470,7 +474,7 @@ export default function Perfil() {
                   <Button
                     type="submit"
                     disabled={savingPass}
-                    className="h-11 rounded-xl px-5 text-[13px] font-semibold"
+                    className="h-11 rounded-lg px-5 text-[13px] font-semibold"
                   >
                     {savingPass ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
                     Cambiar contraseña
@@ -483,7 +487,7 @@ export default function Perfil() {
 
         {/* Estadísticas */}
         <Reveal delay={80}>
-          <Card className="h-full rounded-2xl border-border/70 shadow-card">
+          <Card className="h-full rounded-2xl border-border/80 shadow-card">
             <CardHeader>
               <CardTitle className="font-display text-xl font-semibold tracking-tight">
                 Estadísticas de la cuenta
@@ -495,12 +499,12 @@ export default function Perfil() {
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-border/70 bg-muted/35 p-4"
+                    className="rounded-lg border border-border/80 bg-muted/35 p-4"
                   >
                     <p className="font-display text-2xl font-semibold leading-none tracking-tight text-foreground">
                       {stat.value}
                     </p>
-                    <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-2 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       {stat.label}
                     </p>
                   </div>
