@@ -46,7 +46,7 @@ export default function Loguin({ onSuccess }: Props) {
       const user = saveSession({ email: normalizedEmail, remember });
       const token = remember ? localStorage.getItem("auth_token") : sessionStorage.getItem("auth_token");
       onSuccess?.(token ?? "demo-token");
-      toast.success(`Bienvenido, ${user.name}`, {
+      toast.success(`Hola, ${user.name}`, {
         description: "Tu huerta te estaba esperando.",
       });
       navigate("/dashboard");
@@ -61,23 +61,22 @@ export default function Loguin({ onSuccess }: Props) {
 
   return (
     <AuthShell>
-      <div className="mb-8 hidden lg:block">
-        <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.06] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse-soft" />
-          Portal de acceso
-        </span>
+      <div className="mb-6 hidden items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground lg:flex">
+        <span className="text-primary">01</span>
+        <span className="h-px w-7 bg-border" aria-hidden="true" />
+        <span>Acceso a la huerta</span>
       </div>
 
-      <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-[2.5rem] sm:leading-[1.1]">
-        Bienvenido de nuevo
+      <h1 className="font-display text-[2.35rem] font-semibold leading-[0.95] tracking-[-0.02em] text-foreground sm:text-[2.85rem]">
+        Bienvenido <span className="italic text-primary">de nuevo.</span>
       </h1>
-      <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
+      <p className="mt-3.5 text-[15px] leading-relaxed text-muted-foreground">
         Inicia sesión para ver el estado de tus cultivos, tu riego y tus recomendaciones.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-4">
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+          <label htmlFor="email" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Correo electrónico
           </label>
           <div className="relative">
@@ -95,7 +94,7 @@ export default function Loguin({ onSuccess }: Props) {
               placeholder="tu@correo.com"
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? "email-error" : undefined}
-              className={`h-12 rounded-xl border-input bg-card pl-11 pr-4 text-[15px] shadow-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+              className={`h-12 rounded-lg border-border/80 bg-card pl-11 pr-4 text-[15px] shadow-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
                 errors.email
                   ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/20"
                   : ""
@@ -111,7 +110,7 @@ export default function Loguin({ onSuccess }: Props) {
 
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <label htmlFor="password" className="block text-[13px] font-semibold text-foreground">
+            <label htmlFor="password" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Contraseña
             </label>
             <button
@@ -121,7 +120,7 @@ export default function Loguin({ onSuccess }: Props) {
                   description: "La recuperación de contraseña no está activa. Usa cualquier correo válido.",
                 })
               }
-              className="rounded text-[12.5px] font-semibold text-primary underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="rounded font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-primary underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               ¿Olvidaste tu contraseña?
             </button>
@@ -137,10 +136,10 @@ export default function Loguin({ onSuccess }: Props) {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Escribe tu contraseña"
               aria-invalid={!!errors.password}
               aria-describedby={errors.password ? "password-error" : undefined}
-              className={`h-12 rounded-xl border-input bg-card pl-11 pr-14 text-[15px] shadow-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+              className={`h-12 rounded-lg border-border/80 bg-card pl-11 pr-14 text-[15px] shadow-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
                 errors.password
                   ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/20"
                   : ""
@@ -204,11 +203,13 @@ export default function Loguin({ onSuccess }: Props) {
         </Button>
       </form>
 
-      <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-primary/10 bg-primary/[0.045] px-4 py-3">
-        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-foreground">Modo demo:</span> entra con cualquier correo
-          válido y cualquier contraseña. No se solicita información real.
+      <div className="mt-6 rounded-xl border border-dashed border-primary/25 bg-primary/[0.035] px-4 py-3.5">
+        <div className="flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-primary">
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          Ficha demo
+        </div>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
+          Entra con cualquier correo válido y cualquier contraseña. No se solicita información real.
         </p>
       </div>
 

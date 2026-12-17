@@ -96,23 +96,22 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
 
   return (
     <AuthShell>
-      <div className="mb-6 hidden lg:block">
-        <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.06] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse-soft" />
-          Nueva cuenta
-        </span>
+      <div className="mb-6 hidden items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground lg:flex">
+        <span className="text-primary">02</span>
+        <span className="h-px w-7 bg-border" aria-hidden="true" />
+        <span>Nueva cuenta</span>
       </div>
 
-      <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-[2.4rem] sm:leading-[1.1]">
-        Crea tu cuenta
+      <h1 className="font-display text-[2.35rem] font-semibold leading-[0.95] tracking-[-0.02em] text-foreground sm:text-[2.85rem]">
+        Crea tu <span className="italic text-primary">cuenta.</span>
       </h1>
-      <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
+      <p className="mt-3.5 text-[15px] leading-relaxed text-muted-foreground">
         Empieza a gestionar tus cultivos, tu riego y tus recomendaciones en un solo lugar.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4">
         <div>
-          <label htmlFor="nombre" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+          <label htmlFor="nombre" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Nombre completo
           </label>
           <div className="relative">
@@ -127,7 +126,7 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
               onChange={(e) => setField("nombre", e.target.value)}
               placeholder="Ej. María García"
               aria-invalid={!!errors.nombre}
-              className={`h-12 rounded-xl border-input bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+              className={`h-12 rounded-lg border-border/80 bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
                 errors.nombre ? "border-destructive" : ""
               }`}
             />
@@ -136,7 +135,7 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
         </div>
 
         <div>
-          <label htmlFor="correo" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+          <label htmlFor="correo" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Correo electrónico
           </label>
           <div className="relative">
@@ -153,7 +152,7 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
               onChange={(e) => setField("correo", e.target.value)}
               placeholder="tu@correo.com"
               aria-invalid={!!errors.correo}
-              className={`h-12 rounded-xl border-input bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+              className={`h-12 rounded-lg border-border/80 bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
                 errors.correo ? "border-destructive" : ""
               }`}
             />
@@ -163,7 +162,7 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+            <label htmlFor="password" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Contraseña
             </label>
             <div className="relative">
@@ -179,7 +178,7 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
                 onChange={(e) => setField("password", e.target.value)}
                 placeholder="Mín. 8 caracteres"
                 aria-invalid={!!errors.password}
-                className={`h-12 rounded-xl border-input bg-card pl-11 pr-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+                className={`h-12 rounded-lg border-border/80 bg-card pl-11 pr-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
                   errors.password ? "border-destructive" : ""
                 }`}
               />
@@ -196,7 +195,7 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
           </div>
 
           <div>
-            <label htmlFor="confirmar" className="mb-1.5 block text-[13px] font-semibold text-foreground">
+            <label htmlFor="confirmar" className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Confirmar contraseña
             </label>
             <div className="relative">
@@ -212,7 +211,7 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
                 onChange={(e) => setField("confirmar", e.target.value)}
                 placeholder="Repite la clave"
                 aria-invalid={!!errors.confirmar}
-                className={`h-12 rounded-xl border-input bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
+                className={`h-12 rounded-lg border-border/80 bg-card pl-11 text-[15px] shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0 ${
                   errors.confirmar ? "border-destructive" : ""
                 }`}
               />
@@ -236,12 +235,14 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
                 />
               ))}
             </div>
-            <span className={`text-[11px] font-semibold ${strengthInfo.text}`}>{strengthInfo.label}</span>
+            <span className={`font-mono text-[9px] font-semibold uppercase tracking-[0.1em] ${strengthInfo.text}`}>
+              {strengthInfo.label}
+            </span>
           </div>
         )}
 
         <div>
-          <label htmlFor="acepto" className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-relaxed text-muted-foreground">
+          <label htmlFor="acepto" className="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
             <input
               id="acepto"
               type="checkbox"
@@ -289,11 +290,13 @@ export default function RegistroUsuario({ onSuccess }: { onSuccess?: (data: Form
         </Button>
       </form>
 
-      <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-primary/10 bg-primary/[0.045] px-4 py-3">
-        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-foreground">Modo demo:</span> no se envían datos reales;
-          tu cuenta se guarda solo en este navegador.
+      <div className="mt-5 rounded-xl border border-dashed border-primary/25 bg-primary/[0.035] px-4 py-3.5">
+        <div className="flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-primary">
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          Ficha demo
+        </div>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
+          No se envían datos reales; tu cuenta se guarda solo en este navegador.
         </p>
       </div>
 
