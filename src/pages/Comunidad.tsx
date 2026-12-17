@@ -1,168 +1,254 @@
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { useEffect, useRef, useState } from "react";
+import {
+  CheckCircle2,
+  Hash,
+  MessageSquare,
+  Send,
+  TrendingUp,
+  Users,
+} from "lucide-react";
+import { toast } from "sonner";
+import { PageHeader } from "@/components/PageHeader";
+import { Reveal } from "@/components/motion/Reveal";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Send } from "lucide-react";
+import { mockMessages } from "@/data/chat_data";
+import type { ChatMessage } from "@/models/chat_model";
+import { getSession, initialsFromName } from "@/lib/auth";
+import { cn } from "@/lib/utils";
 
-const mockMessages = [
-  {
-    id: 1,
-    user: "María García",
-    initials: "MG",
-    message: "Hola a todos! Alguien tiene experiencia con plagas en tomates? Estoy teniendo problemas con pulgones.",
-    time: "10:30 AM",
-    isOwn: false,
-  },
-  {
-    id: 2,
-    user: "Carlos Ruiz",
-    initials: "CR",
-    message: "¡Hola María! Yo tuve el mismo problema el mes pasado. Una solución natural es hacer un spray con agua y jabón neutro. Funciona muy bien.",
-    time: "10:35 AM",
-    isOwn: false,
-  },
-  {
-    id: 3,
-    user: "Tú",
-    initials: "TU",
-    message: "También puedes plantar albahaca cerca de los tomates, ayuda a repeler plagas naturalmente.",
-    time: "10:37 AM",
-    isOwn: true,
-  },
-  {
-    id: 4,
-    user: "Ana López",
-    initials: "AL",
-    message: "Yo uso aceite de neem diluido en agua. Es orgánico y muy efectivo contra todo tipo de plagas.",
-    time: "10:42 AM",
-    isOwn: false,
-  },
-  {
-    id: 5,
-    user: "María García",
-    initials: "MG",
-    message: "Gracias a todos por los consejos! Voy a probar con el spray de jabón primero 😊",
-    time: "10:45 AM",
-    isOwn: false,
-  },
+const temasPopulares = [
+  { titulo: "Control natural de plagas", mensajes: 45, detalle: "Soluciones orgánicas que funcionan" },
+  { titulo: "Mejores variedades para principiantes", mensajes: 38, detalle: "Qué sembrar si empiezas hoy" },
+  { titulo: "Sistemas de riego automático", mensajes: 32, detalle: "Timer, goteros y ahorro de agua" },
 ];
 
-export default function Comunidad() {
-  const [message, setMessage] = useState("");
+const normas = [
+  "Comparte conocimientos y experiencias constructivas.",
+  "Respeta las opiniones y los métodos de otros hortelanos.",
+  "Evita el spam y la promoción excesiva de productos.",
+  "Pregunta sin miedo: todos estamos aprendiendo.",
+];
 
-  const handleSend = () => {
-    if (message.trim()) {
-      // Aquí se enviaría el mensaje
-      setMessage("");
-    }
+const avatarTones = [
+  "bg-rose-100 text-rose-800",
+  "bg-amber-100 text-amber-900",
+  "bg-sky-100 text-sky-900",
+  "bg-violet-100 text-violet-900",
+  "bg-emerald-100 text-emerald-900",
+];
+
+function toneFor(name: string) {
+  const sum = [...name].reduce((total, char) => total + char.charCodeAt(0), 0);
+  return avatarTones[sum % avatarTones.length];
+}
+
+export default function Comunidad() {
+  const user = getSession();
+  const [messages, setMessages] = useState<ChatMessage[]>(mockMessages);
+  const [message, setMessage] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages]);
+
+  const handleSend = (event?: React.FormEvent) => {
+    event?.preventDefault();
+    const text = message.trim();
+    if (!text) return;
+
+    const time = new Intl.DateTimeFormat("es-ES", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date());
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: prev.reduce((max, item) => Math.max(max, item.id), 0) + 1,
+        user: "Tú",
+        initials: initialsFromName(user.name),
+        message: text,
+        time,
+        isOwn: true,
+      },
+    ]);
+    setMessage("");
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold text-foreground mb-2">Comunidad</h2>
-        <p className="text-muted-foreground">Comparte experiencias y aprende de otros hortelanos</p>
-      </div>
+    <div className="space-y-6 lg:space-y-7">
+      <PageHeader
+        eyebrow="Conocimiento"
+        title="Comunidad"
+        description="Comparte experiencias, resuelve dudas y aprende con otros hortelanos."
+      />
 
-      <Card className="h-[600px] flex flex-col">
-        <CardHeader className="border-b">
-          <CardTitle>Chat General - Comunidad Huertos</CardTitle>
-          <p className="text-sm text-muted-foreground">256 miembros activos</p>
-        </CardHeader>
-        <CardContent className="flex-1 flex flex-col p-0">
-          {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {mockMessages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex gap-3 ${msg.isOwn ? "flex-row-reverse" : ""}`}
-              >
-                <Avatar className="h-10 w-10">
-                  <AvatarFallback className={msg.isOwn ? "bg-primary text-primary-foreground" : "bg-secondary"}>
-                    {msg.initials}
-                  </AvatarFallback>
-                </Avatar>
-                <div className={`flex-1 max-w-[70%] ${msg.isOwn ? "items-end" : ""}`}>
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <span className="font-semibold text-sm">{msg.user}</span>
-                    <span className="text-xs text-muted-foreground">{msg.time}</span>
-                  </div>
-                  <div
-                    className={`p-3 rounded-lg ${
-                      msg.isOwn
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted"
-                    }`}
-                  >
-                    <p className="text-sm">{msg.message}</p>
-                  </div>
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
+        <Reveal className="min-w-0">
+          <Card className="flex h-[600px] flex-col overflow-hidden rounded-2xl border-border/70 shadow-card sm:h-[640px]">
+            <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0 border-b border-border/70 p-4 sm:p-5">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <MessageSquare className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <CardTitle className="truncate font-display text-lg font-semibold tracking-tight">
+                    Chat general
+                  </CardTitle>
+                  <CardDescription className="mt-0.5 flex items-center gap-1.5 text-xs">
+                    <Users className="h-3.5 w-3.5" />
+                    256 miembros · comunidad de huertos
+                  </CardDescription>
                 </div>
               </div>
-            ))}
-          </div>
+              <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-success/20 bg-success/[0.07] px-3 py-1.5 text-[11px] font-semibold text-success sm:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse-soft" />
+                12 en línea
+              </span>
+            </CardHeader>
 
-          {/* Input Area */}
-          <div className="border-t p-4">
-            <div className="flex gap-2">
-              <Input
-                placeholder="Escribe tu mensaje..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && handleSend()}
-              />
-              <Button onClick={handleSend}>
-                <Send className="h-4 w-4" />
-              </Button>
+            <div
+              ref={listRef}
+              className="scrollbar-slim flex-1 space-y-5 overflow-y-auto bg-muted/25 p-4 sm:p-5"
+              aria-label="Mensajes del chat general"
+              role="log"
+            >
+              {messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={cn("flex gap-3", msg.isOwn && "flex-row-reverse")}
+                >
+                  <Avatar className="mt-0.5 h-9 w-9 shrink-0">
+                    <AvatarFallback
+                      className={cn(
+                        "text-[11px] font-bold",
+                        msg.isOwn
+                          ? "bg-primary text-primary-foreground"
+                          : toneFor(msg.user),
+                      )}
+                    >
+                      {msg.initials}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className={cn("flex min-w-0 max-w-[82%] flex-col sm:max-w-[72%]", msg.isOwn && "items-end")}>
+                    <div className="mb-1 flex items-baseline gap-2">
+                      <span className="text-xs font-semibold text-foreground">{msg.user}</span>
+                      <span className="text-[11px] text-muted-foreground">{msg.time}</span>
+                    </div>
+                    <div
+                      className={cn(
+                        "rounded-2xl px-4 py-2.5 text-[13.5px] leading-relaxed shadow-sm",
+                        msg.isOwn
+                          ? "rounded-tr-md bg-primary text-primary-foreground"
+                          : "rounded-tl-md border border-border/70 bg-card text-foreground",
+                      )}
+                    >
+                      <p className="whitespace-pre-wrap break-words">{msg.message}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
-        </CardContent>
-      </Card>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Temas Populares Esta Semana</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            <div className="p-3 bg-muted rounded-lg hover:bg-muted/70 cursor-pointer transition-colors">
-              <p className="font-medium">Control natural de plagas</p>
-              <p className="text-xs text-muted-foreground">45 mensajes</p>
-            </div>
-            <div className="p-3 bg-muted rounded-lg hover:bg-muted/70 cursor-pointer transition-colors">
-              <p className="font-medium">Mejores variedades para principiantes</p>
-              <p className="text-xs text-muted-foreground">38 mensajes</p>
-            </div>
-            <div className="p-3 bg-muted rounded-lg hover:bg-muted/70 cursor-pointer transition-colors">
-              <p className="font-medium">Sistemas de riego automático</p>
-              <p className="text-xs text-muted-foreground">32 mensajes</p>
-            </div>
-          </CardContent>
-        </Card>
+            <form onSubmit={handleSend} className="border-t border-border/70 bg-card p-3.5 sm:p-4">
+              <div className="flex items-center gap-2">
+                <label htmlFor="mensaje-comunidad" className="sr-only">
+                  Escribe tu mensaje
+                </label>
+                <Input
+                  id="mensaje-comunidad"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Escribe tu mensaje en la comunidad…"
+                  autoComplete="off"
+                  className="h-11 min-w-0 flex-1 rounded-xl border-border/80 bg-muted/30 text-sm shadow-none"
+                />
+                <Button
+                  type="submit"
+                  disabled={!message.trim()}
+                  aria-label="Enviar mensaje"
+                  className="h-11 shrink-0 rounded-xl px-3.5 text-[13px] font-semibold sm:px-4"
+                >
+                  <Send className="h-4 w-4" />
+                  <span className="hidden sm:inline">Enviar</span>
+                </Button>
+              </div>
+            </form>
+          </Card>
+        </Reveal>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Normas de la Comunidad</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            <div className="flex items-start gap-2">
-              <span className="text-primary">✓</span>
-              <p>Comparte conocimientos y experiencias constructivas</p>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-primary">✓</span>
-              <p>Respeta las opiniones y métodos de otros hortelanos</p>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-primary">✓</span>
-              <p>Evita spam o promoción excesiva de productos</p>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-primary">✓</span>
-              <p>Pregunta, todos estamos aprendiendo</p>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="min-w-0 space-y-5">
+          <Reveal delay={80} className="min-w-0">
+            <Card className="rounded-2xl border-border/70 shadow-card">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-water/10 text-water">
+                    <TrendingUp className="h-[18px] w-[18px]" />
+                  </span>
+                  Temas populares
+                </CardTitle>
+                <CardDescription>Lo más comentado esta semana.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {temasPopulares.map((tema) => (
+                  <button
+                    key={tema.titulo}
+                    type="button"
+                    onClick={() =>
+                      toast.info("Tema de demostración", {
+                        description: `“${tema.titulo}” tendría su propio hilo en la versión completa.`,
+                      })
+                    }
+                    className="flex w-full items-center gap-3 rounded-xl border border-border/70 bg-card p-3 text-left transition hover:border-primary/25 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                      <Hash className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-semibold text-foreground">
+                        {tema.titulo}
+                      </span>
+                      <span className="mt-0.5 block truncate text-[11.5px] text-muted-foreground">
+                        {tema.detalle}
+                      </span>
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="shrink-0 rounded-full border-border/80 bg-muted/50 px-2.5 py-1 text-[10.5px] font-semibold text-muted-foreground"
+                    >
+                      {tema.mensajes}
+                    </Badge>
+                  </button>
+                ))}
+              </CardContent>
+            </Card>
+          </Reveal>
+
+          <Reveal delay={140} className="min-w-0">
+            <Card className="rounded-2xl border-border/70 shadow-card">
+              <CardHeader>
+                <CardTitle className="font-display text-lg font-semibold tracking-tight">
+                  Normas de la comunidad
+                </CardTitle>
+                <CardDescription>Cuatro acuerdos para mantener un buen ambiente.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {normas.map((norma) => (
+                  <div key={norma} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                    <p className="text-[13px] leading-relaxed text-muted-foreground">{norma}</p>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </Reveal>
+        </div>
       </div>
     </div>
   );
