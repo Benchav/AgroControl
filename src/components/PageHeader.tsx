@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type PageHeaderProps = {
+  index?: string;
   eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
@@ -9,21 +10,29 @@ type PageHeaderProps = {
   className?: string;
 };
 
-export function PageHeader({ eyebrow, title, description, actions, className }: PageHeaderProps) {
+export function PageHeader({ index, eyebrow, title, description, actions, className }: PageHeaderProps) {
   return (
-    <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
-      <div className="min-w-0 space-y-1.5">
-        {eyebrow && (
-          <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary/70">{eyebrow}</div>
-        )}
-        <h1 className="font-display text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
-          {title}
-        </h1>
-        {description && (
-          <p className="max-w-2xl text-sm text-muted-foreground sm:text-[15px]">{description}</p>
-        )}
+    <div className={cn("flex flex-col gap-5", className)}>
+      {(index || eyebrow) && (
+        <div className="flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          {index && <span className="text-primary">{index}</span>}
+          {index && <span className="h-px w-8 bg-border" aria-hidden="true" />}
+          {eyebrow && <span>{eyebrow}</span>}
+        </div>
+      )}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-display text-[2rem] font-semibold leading-[0.95] tracking-[-0.02em] text-foreground sm:text-[2.6rem]">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              {description}
+            </p>
+          )}
+        </div>
+        {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

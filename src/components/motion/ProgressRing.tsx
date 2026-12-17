@@ -7,6 +7,8 @@ type ProgressRingProps = {
   strokeWidth?: number;
   label?: string;
   className?: string;
+  valueClassName?: string;
+  labelClassName?: string;
   trackClassName?: string;
   barClassName?: string;
 };
@@ -18,6 +20,8 @@ export function ProgressRing({
   strokeWidth = 8,
   label,
   className,
+  valueClassName,
+  labelClassName,
   trackClassName,
   barClassName,
 }: ProgressRingProps) {
@@ -74,8 +78,19 @@ export function ProgressRing({
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="font-display text-xl font-semibold text-foreground">{clamped}%</span>
-        {label && <span className="mt-1 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">{label}</span>}
+        <span className={cn("font-display text-xl font-semibold text-foreground", valueClassName)}>
+          {clamped}%
+        </span>
+        {label && (
+          <span
+            className={cn(
+              "mt-1 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground",
+              labelClassName,
+            )}
+          >
+            {label}
+          </span>
+        )}
       </span>
     </div>
   );

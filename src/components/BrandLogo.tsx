@@ -65,7 +65,7 @@ export function BrandLogo({
                 tone === "light" ? "text-lime-200/75" : "text-primary/60",
               )}
             >
-              Agricultura inteligente
+              Agricultura de precisión
             </span>
           )}
         </span>

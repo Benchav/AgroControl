@@ -3,104 +3,112 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   AgroControl · Design tokens
-   Paleta: verde bosque + lima + papel cálido. Todos los colores en HSL.
+   AgroControl · Design tokens v2 — «Cuaderno de campo de precisión»
+   Paleta: papel cálido + verde tinta + lima señal + arcilla. Todo en HSL.
    ========================================================================== */
 
 @layer base {
   :root {
-    --background: 75 25% 96%;
-    --foreground: 158 35% 10%;
+    --background: 48 28% 95%;
+    --foreground: 160 35% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 158 35% 10%;
+    --card-foreground: 160 35% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 158 35% 10%;
+    --popover-foreground: 160 35% 8%;
 
-    /* Verde bosque: acciones primarias y marca */
-    --primary: 152 58% 24%;
-    --primary-foreground: 80 33% 97%;
-    --primary-glow: 152 48% 34%;
+    /* Verde tinta: acciones primarias y marca */
+    --primary: 158 60% 19%;
+    --primary-foreground: 80 30% 96%;
+    --primary-glow: 156 45% 28%;
 
-    --secondary: 80 25% 91%;
-    --secondary-foreground: 152 45% 16%;
+    --secondary: 75 22% 89%;
+    --secondary-foreground: 158 45% 14%;
 
-    --muted: 75 18% 92%;
-    --muted-foreground: 158 12% 36%;
+    --muted: 48 20% 90%;
+    --muted-foreground: 158 12% 34%;
 
-    --accent: 150 32% 91%;
-    --accent-foreground: 152 55% 18%;
+    --accent: 150 28% 90%;
+    --accent-foreground: 158 45% 15%;
 
-    --warning: 30 92% 36%;
+    --warning: 28 84% 38%;
     --warning-foreground: 0 0% 100%;
 
-    --destructive: 4 68% 46%;
+    --destructive: 4 68% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 152 58% 30%;
+    --success: 152 58% 28%;
     --success-foreground: 0 0% 100%;
 
-    --water: 199 72% 38%;
+    --water: 199 72% 36%;
     --water-foreground: 0 0% 100%;
 
-    --border: 150 14% 84%;
-    --input: 150 12% 72%;
-    --ring: 152 55% 30%;
+    --clay: 16 60% 46%;
+    --clay-foreground: 0 0% 100%;
 
-    --radius: 1rem;
+    --border: 150 12% 81%;
+    --input: 150 12% 70%;
+    --ring: 158 60% 19%;
+
+    --radius: 0.75rem;
 
     /* Sidebar oscura */
-    --sidebar-background: 160 40% 8%;
+    --sidebar-background: 162 45% 7%;
     --sidebar-foreground: 80 20% 92%;
-    --sidebar-primary: 95 55% 66%;
-    --sidebar-primary-foreground: 160 40% 8%;
-    --sidebar-accent: 160 28% 14%;
+    --sidebar-primary: 88 62% 66%;
+    --sidebar-primary-foreground: 162 45% 7%;
+    --sidebar-accent: 162 28% 13%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 160 25% 16%;
-    --sidebar-ring: 95 55% 66%;
+    --sidebar-border: 162 25% 15%;
+    --sidebar-ring: 88 62% 66%;
 
     /* Gradientes y sombras */
-    --gradient-primary: linear-gradient(135deg, hsl(154 58% 20%) 0%, hsl(152 52% 32%) 100%);
-    --gradient-lime: linear-gradient(135deg, hsl(92 62% 68%) 0%, hsl(150 55% 42%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(160 45% 12%) 0%, hsl(158 45% 24%) 100%);
+    --gradient-lime: linear-gradient(135deg, hsl(88 62% 66%) 0%, hsl(150 55% 38%) 100%);
     --shadow-sm: 0 1px 2px hsl(160 30% 10% / 0.05);
     --shadow-md: 0 8px 24px -12px hsl(160 30% 10% / 0.18);
     --shadow-lg: 0 24px 48px -24px hsl(160 30% 10% / 0.24);
-    --shadow-glow: 0 0 0 1px hsl(152 58% 24% / 0.06), 0 20px 45px -25px hsl(152 58% 24% / 0.45);
+    --shadow-glow: 0 0 0 1px hsl(160 45% 12% / 0.08), 0 24px 48px -28px hsl(160 45% 12% / 0.5);
   }
 
   .dark {
-    --background: 160 32% 7%;
+    --background: 162 32% 6%;
     --foreground: 80 20% 94%;
-    --card: 160 26% 11%;
+    --card: 162 26% 10%;
     --card-foreground: 80 20% 94%;
-    --popover: 160 26% 11%;
+    --popover: 162 26% 10%;
     --popover-foreground: 80 20% 94%;
-    --primary: 95 50% 62%;
-    --primary-foreground: 160 40% 8%;
-    --primary-glow: 95 45% 52%;
-    --secondary: 160 20% 16%;
+    --primary: 88 58% 64%;
+    --primary-foreground: 162 45% 7%;
+    --primary-glow: 88 50% 52%;
+    --secondary: 162 20% 15%;
     --secondary-foreground: 80 20% 94%;
-    --muted: 160 18% 15%;
+    --muted: 162 18% 14%;
     --muted-foreground: 150 10% 66%;
-    --accent: 160 20% 17%;
+    --accent: 162 20% 16%;
     --accent-foreground: 80 20% 94%;
-    --warning: 36 90% 56%;
+    --warning: 34 88% 56%;
     --warning-foreground: 30 60% 10%;
     --destructive: 4 70% 56%;
     --destructive-foreground: 0 0% 100%;
     --success: 150 50% 52%;
-    --success-foreground: 160 40% 8%;
+    --success-foreground: 162 45% 7%;
     --water: 198 75% 58%;
     --water-foreground: 200 60% 10%;
-    --border: 160 18% 18%;
-    --input: 160 18% 20%;
-    --ring: 95 50% 62%;
-    --sidebar-background: 160 40% 6%;
+    --clay: 18 66% 58%;
+    --clay-foreground: 20 40% 10%;
+    --border: 162 18% 17%;
+    --input: 162 18% 22%;
+    --ring: 88 58% 64%;
+    --sidebar-background: 162 45% 6%;
     --sidebar-foreground: 80 20% 92%;
-    --sidebar-accent: 160 26% 12%;
+    --sidebar-primary: 88 62% 66%;
+    --sidebar-primary-foreground: 162 45% 7%;
+    --sidebar-accent: 162 26% 12%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 160 25% 14%;
+    --sidebar-border: 162 25% 14%;
+    --sidebar-ring: 88 62% 66%;
   }
 }
 
@@ -133,10 +141,11 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01" on, "cv11" on;
   }
 
   ::selection {
-    background: hsl(95 55% 66% / 0.35);
+    background: hsl(88 62% 62% / 0.4);
   }
 }
 
@@ -144,8 +153,12 @@
 [data-sidebar="sidebar"] {
   background-color: hsl(var(--sidebar-background));
   background-image:
-    radial-gradient(70% 45% at 8% 0%, hsl(150 55% 32% / 0.42) 0%, transparent 68%),
-    radial-gradient(55% 40% at 100% 100%, hsl(168 55% 24% / 0.45) 0%, transparent 70%);
+    url("/topo-light.svg"),
+    radial-gradient(70% 45% at 8% 0%, hsl(156 55% 28% / 0.5) 0%, transparent 68%),
+    radial-gradient(55% 40% at 100% 100%, hsl(168 55% 20% / 0.55) 0%, transparent 70%);
+  background-repeat: no-repeat;
+  background-size: 420px auto, auto, auto;
+  background-position: right -140px top 90px, 0 0, 0 0;
 }
 
 @layer utilities {
@@ -154,20 +167,50 @@
     font-optical-sizing: auto;
   }
 
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
 
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
   .brand-mesh {
-    background-color: hsl(160 40% 8%);
+    background-color: hsl(162 42% 7%);
     background-image:
-      radial-gradient(60% 55% at 10% 6%, hsl(150 55% 32% / 0.55) 0%, transparent 62%),
-      radial-gradient(48% 46% at 94% 14%, hsl(92 62% 55% / 0.22) 0%, transparent 66%),
-      radial-gradient(72% 62% at 72% 102%, hsl(168 55% 24% / 0.6) 0%, transparent 62%);
+      radial-gradient(60% 55% at 10% 6%, hsl(156 55% 28% / 0.55) 0%, transparent 62%),
+      radial-gradient(48% 46% at 94% 14%, hsl(88 62% 55% / 0.2) 0%, transparent 66%),
+      radial-gradient(72% 62% at 72% 102%, hsl(168 55% 20% / 0.6) 0%, transparent 62%);
   }
 
   .brand-gradient {
     background-image: var(--gradient-primary);
+  }
+
+  .bg-topo-light {
+    background-image: url("/topo-light.svg");
+    background-repeat: no-repeat;
+    background-size: 520px auto;
+    background-position: right -120px bottom -80px;
+  }
+
+  .bg-topo-dark {
+    background-image: url("/topo-dark.svg");
+    background-repeat: no-repeat;
+    background-size: 520px auto;
+    background-position: right -120px bottom -80px;
   }
 
   .field-lines {
@@ -183,6 +226,40 @@
   .dot-grid {
     background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
     background-size: 18px 18px;
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .corner-ticks {
+    position: relative;
+  }
+
+  .corner-ticks::before,
+  .corner-ticks::after {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+  }
+
+  .corner-ticks::before {
+    top: 9px;
+    left: 9px;
+    border-top: 1.5px solid hsl(88 62% 66% / 0.55);
+    border-left: 1.5px solid hsl(88 62% 66% / 0.55);
+  }
+
+  .corner-ticks::after {
+    bottom: 9px;
+    right: 9px;
+    border-bottom: 1.5px solid hsl(88 62% 66% / 0.55);
+    border-right: 1.5px solid hsl(88 62% 66% / 0.55);
   }
 
   .scrollbar-slim {

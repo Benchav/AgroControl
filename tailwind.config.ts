@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
         display: ['"Fraunces"', "Georgia", "serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -56,6 +57,10 @@ export default {
           DEFAULT: "hsl(var(--water))",
           foreground: "hsl(var(--water-foreground))",
         },
+        clay: {
+          DEFAULT: "hsl(var(--clay))",
+          foreground: "hsl(var(--clay-foreground))",
+        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
@@ -84,8 +89,9 @@ export default {
         md: "var(--shadow-md)",
         lg: "var(--shadow-lg)",
         glow: "var(--shadow-glow)",
-        card: "0 1px 2px hsl(160 30% 10% / 0.04), 0 12px 32px -20px hsl(160 30% 10% / 0.18)",
-        lift: "0 18px 40px -22px hsl(160 30% 10% / 0.28)",
+        card: "0 1px 2px hsl(160 30% 10% / 0.04), 0 18px 40px -32px hsl(160 30% 10% / 0.28)",
+        lift: "0 22px 50px -28px hsl(160 30% 10% / 0.34)",
+        signal: "0 12px 26px -14px hsl(88 62% 45% / 0.65)",
       },
       borderRadius: {
         sm: "calc(var(--radius) - 8px)",
