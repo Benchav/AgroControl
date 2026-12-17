@@ -40,7 +40,7 @@ Capturas base en `/home/jb/workspace/agro-before-*.png` (tomadas de la URL de pr
 - [x] **E3 · Shell de aplicación**: `AppSidebar` (grupos, activo, usuario, salir), `AppLayout` (header sticky con notificaciones y menú de usuario, main responsive). Gate: gates + QA (7 enlaces de 44 px, colapso 40 px, sheet móvil 288 px con cierre, badge de notificaciones funcional).
 - [x] **E4 · Dashboard**: KPIs consistentes, gráficas con leyenda/unidades/tooltip, alertas, estado de la huerta. Gate: gates + QA (contadores finales 10/5 días/245 L/2, 6 barras, 5 segmentos, tooltip “Mar · 68 kg”, anillo 83 %, 390/1440 sin overflow).
 - [x] **E5 · Control de cultivos**: resumen, búsqueda/filtro, grid de tarjetas, diálogo crear/editar/eliminar con validación. Gate: gates + QA (crear lote → 11/130, editar L001, búsqueda “pepino” → 1, filtro Alerta → 1, empty state, móvil 390 sin overflow).
-- [ ] **E6 · Riego**: hero, configurador con validación, resultados con SVG esquemático, 3D y beneficios. Gate: gates + QA (cálculo).
+- [x] **E6 · Riego**: hero, configurador con validación, resultados con SVG esquemático, 3D y beneficios. Gate: gates + QA (4×2 → 8 m² / 6 líneas / 80 goteros / 160 L/día con 30 min por sesión, validación vacía, guardar con toast, SVG, iframes 3D cargan, móvil 390 sin overflow, tests 4/4).
 - [ ] **E7 · Catálogo**: búsqueda, tarjetas correctas (sin campos cruzados), detalle con notas. Gate: gates + QA.
 - [ ] **E8 · Recomendaciones**: segmentador 2×2/4×4, tarjetas con chips de plantas, CTA funcional. Gate: gates + QA.
 - [ ] **E9 · Comunidad**: chat funcional (envío real + autoscroll), temas y normas. Gate: gates + QA (enviar mensaje).
